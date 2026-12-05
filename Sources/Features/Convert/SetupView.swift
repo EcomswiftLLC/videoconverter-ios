@@ -176,6 +176,8 @@ struct SetupView: View {
     @Environment(\.horizontalSizeClass) private var hSize
     @Environment(\.dismiss) private var dismiss
     var onOpenGuide: () -> Void = {}
+    /// Opens the progress screen. The home stack pushes it: mixing a second kind of navigation destination into that stack freezes iOS 16.
+    var onConvert: () -> Void = {}
     /// Debug screenshots only: starts with the advanced options open.
     var startAdvancedOpen = false
     /// Debug screenshots only: scrolls this section to the top once the screen is up.
@@ -184,7 +186,7 @@ struct SetupView: View {
     @State private var category: FormatCategory = .video
     @State private var advancedOpen = false
     @State private var startedOnce = false
-    @State private var converting = false
+    @State private var converting = false   // true while the progress screen is on top
     var body: some View {
         GeometryReader { geo in
             let wide = geo.size.width >= 900
@@ -242,9 +244,6 @@ struct SetupView: View {
         .apScreen()
         .navigationTitle("Convert")
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(isPresented: $converting) {
-            ConvertView(onDone: { converting = false; dismiss() })
-        }
         .onChangeCompat(of: queue.spec) { _, _ in queue.refreshPlans() }
         .onChangeCompat(of: queue.items.count) { _, count in
             if count == 0 && !converting { dismiss() }
@@ -252,10 +251,7 @@ struct SetupView: View {
         .onAppear {
             category = queue.spec.format.category
             if startAdvancedOpen { advancedOpen = true }
-        }
-        .onChangeCompat(of: converting) { _, isOn in
-            // Coming back from the result screen: show the setup again with fresh results.
-            if !isOn { queue.resetResults() }
+            converting = false
         }
     }
 
@@ -587,6 +583,7 @@ struct SetupView: View {
         return Button {
             queue.start()
             converting = true
+            onConvert()
         } label: {
             Text(count > 1 ? "Convert \(count) files to \(queue.spec.format.displayName)" : "Convert to \(queue.spec.format.displayName)")
         }

@@ -143,8 +143,25 @@ final class NativeEngineTests: XCTestCase {
     }
 
     func test3GPOutput() async throws {
+        if #unavailable(iOS 17.0) {
+            throw XCTSkip("iOS 16's own writer refuses this track in a 3GP file. test3GPOutputThroughTheApp covers the route the app takes.")
+        }
         let clip = try await TestClips.makeMP4(seconds: 2, width: 320, height: 240)
         let (out, _) = try await convert(clip, OutputSpec(format: .threeGP))
+        let info = try await inspect(out)
+        XCTAssertTrue(info.hasVideo)
+        XCTAssertEqual(info.duration, 2, accuracy: 0.4)
+    }
+
+    /// The whole app route, on every system: Apple's engine first, FFmpeg when it refuses.
+    func test3GPOutputThroughTheApp() async throws {
+        let service = ConversionService.shared
+        XCTAssertTrue(service.ffmpegAvailable)
+        let clip = try await TestClips.makeMP4(seconds: 2, width: 320, height: 240)
+        let probe = try await service.probe(url: clip)
+        let spec = OutputSpec(format: .threeGP)
+        let plan = try service.plan(probe: probe, spec: spec)
+        let out = try await service.convert(source: clip, displayName: "clip.mp4", probe: probe, spec: spec, plan: plan) { _ in }
         let info = try await inspect(out)
         XCTAssertTrue(info.hasVideo)
         XCTAssertEqual(info.duration, 2, accuracy: 0.4)

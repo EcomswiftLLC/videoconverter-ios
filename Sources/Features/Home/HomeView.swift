@@ -49,9 +49,14 @@ struct HomeView: View {
             }
             .apScreen()
             .navigationBarHidden(true)
+            .onChangeCompat(of: path) { old, new in
+                // Coming back from the result screen: show the setup again with fresh results.
+                if old.contains(.convert) && !new.contains(.convert) { queue.resetResults() }
+            }
             .navigationDestination(for: Route.self) { route in
                 switch route {
-                case .setup: SetupView(onOpenGuide: { path.append(.guide) })
+                case .setup: SetupView(onOpenGuide: { path.append(.guide) },
+                                      onConvert: { if path.last != .convert { path.append(.convert) } })
                 case .convert: ConvertView(onDone: { queue.removeAll(); path.removeAll() })
                 case .guide: FormatsGuideView()
                 }

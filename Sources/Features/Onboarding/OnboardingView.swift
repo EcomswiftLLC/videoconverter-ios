@@ -21,17 +21,22 @@ struct OnboardingView: View {
                     point("lock.shield", "Private by design", "Everything is converted on your device. Nothing is uploaded.")
                     point("heart", "Free, supported by ads", "You watch one short ad when you save or share a result. If no ad is ready, it's free.")
                 }
-                Button("Get started") {
-                    withAnimation { appState.hasOnboarded = true }
-                }
-                .buttonStyle(.apPrimaryWide)
-                .accessibilityIdentifier("getStarted")
-                .padding(.top, FX.Space.s)
             }
             .padding(.horizontal, FX.Space.l)
-            .padding(.bottom, FX.Space.xl)
-            .frame(minHeight: 600, alignment: .topLeading)
+            .padding(.bottom, FX.Space.l)
             .readableWidth(560)
+        }
+        // Pinned, so the button is on screen on every size of iPhone without scrolling.
+        .safeAreaInset(edge: .bottom) {
+            Button("Get started") {
+                withAnimation { appState.hasOnboarded = true }
+            }
+            .buttonStyle(.apPrimaryWide)
+            .accessibilityIdentifier("getStarted")
+            .padding(.horizontal, FX.Space.l)
+            .padding(.vertical, FX.Space.m)
+            .readableWidth(560)
+            .background(FX.Palette.lens.ignoresSafeArea(edges: .bottom))
         }
         .apScreen()
     }
