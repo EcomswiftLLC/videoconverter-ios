@@ -62,7 +62,7 @@ struct HomeView: View {
             if case .success(let urls) = result { addFiles(urls) }
         }
         .photosPicker(isPresented: $photoPickerShown, selection: $photoItems, maxSelectionCount: nil, matching: .videos)
-        .onChange(of: photoItems) { _, items in
+        .onChangeCompat(of: photoItems) { _, items in
             guard !items.isEmpty else { return }
             let chosen = items
             photoItems = []

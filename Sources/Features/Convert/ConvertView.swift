@@ -73,11 +73,11 @@ struct ConvertView: View {
             UIApplication.shared.isIdleTimerDisabled = false
             endBackgroundTask()
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChangeCompat(of: scenePhase) { _, phase in
             if phase == .background && queue.isRunning { beginBackgroundTask() }
             if phase == .active { endBackgroundTask() }
         }
-        .onChange(of: queue.isRunning) { _, running in
+        .onChangeCompat(of: queue.isRunning) { _, running in
             if !running && queue.hasFinished { FXHaptics.success() }
         }
     }

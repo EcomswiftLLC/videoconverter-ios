@@ -245,15 +245,15 @@ struct SetupView: View {
         .navigationDestination(isPresented: $converting) {
             ConvertView(onDone: { converting = false; dismiss() })
         }
-        .onChange(of: queue.spec) { _, _ in queue.refreshPlans() }
-        .onChange(of: queue.items.count) { _, count in
+        .onChangeCompat(of: queue.spec) { _, _ in queue.refreshPlans() }
+        .onChangeCompat(of: queue.items.count) { _, count in
             if count == 0 && !converting { dismiss() }
         }
         .onAppear {
             category = queue.spec.format.category
             if startAdvancedOpen { advancedOpen = true }
         }
-        .onChange(of: converting) { _, isOn in
+        .onChangeCompat(of: converting) { _, isOn in
             // Coming back from the result screen: show the setup again with fresh results.
             if !isOn { queue.resetResults() }
         }
