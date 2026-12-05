@@ -108,7 +108,7 @@ struct HomeView: View {
                 Text("Convert any video or audio file.").apDisplay(hSize == .regular ? 44 : 36)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Text("MP4, MKV, AVI, MOV, WebM, GIF, MP3 and more. Free, fast, and it all happens on your device.")
+                Text("MP4, MKV, AVI, MOV, WebM, GIF, MP3 and more. Fast, and it all happens on your device.")
                     .font(FX.Font.body).foregroundStyle(FX.Palette.mist)
                     .fixedSize(horizontal: false, vertical: true)
             }

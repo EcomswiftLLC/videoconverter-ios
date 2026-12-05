@@ -168,7 +168,7 @@ struct ConvertView: View {
                         .accessibilityIdentifier("savePhotos")
                     }
                 }
-                Text("Saving or sharing plays one short ad. If none is ready, it's free.")
+                Text("Saving or sharing plays one short ad when one is ready.")
                     .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
