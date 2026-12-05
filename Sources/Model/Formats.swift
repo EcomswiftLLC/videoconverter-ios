@@ -310,10 +310,10 @@ enum OutputFormat: String, CaseIterable, Codable, Hashable, Identifiable {
         case .m4v: return "MP4 for iTunes and Apple TV."
         case .threeGP: return "Tiny files for old phones and MMS."
         case .mkv: return "Holds any codec, many audio tracks and subtitles."
-        case .webm: return "Open web video for browsers and Android."
-        case .avi: return "Classic Windows video, old players."
+        case .webm: return "Open video for the web and modern browsers."
+        case .avi: return "Classic PC video, old players."
         case .flv: return "Flash video for legacy sites and tools."
-        case .wmv: return "Windows Media for older PCs and Office."
+        case .wmv: return "WMV for older PCs and Office."
         case .mpg: return "MPEG-2 for DVD players and old TVs."
         case .ts: return "Broadcast streams, AVCHD and IPTV."
         case .ogv: return "Open Theora video for Linux players."
@@ -354,7 +354,7 @@ enum InputFormats {
     static let groups: [Group] = [
         Group(id: "apple", title: "Apple video", extensions: ["mp4", "mov", "m4v", "3gp", "3g2", "hevc", "heic", "qt"], engine: "Apple"),
         Group(id: "open", title: "Open and web video", extensions: ["mkv", "webm", "ogv", "ogg", "ogm", "gif", "webp", "apng"], engine: "FFmpeg"),
-        Group(id: "windows", title: "Windows and legacy video", extensions: ["avi", "wmv", "asf", "flv", "f4v", "rm", "rmvb", "divx", "xvid"], engine: "FFmpeg"),
+        Group(id: "windows", title: "PC and legacy video", extensions: ["avi", "wmv", "asf", "flv", "f4v", "rm", "rmvb", "divx", "xvid"], engine: "FFmpeg"),
         Group(id: "broadcast", title: "Camera, DVD and broadcast", extensions: ["mpg", "mpeg", "mpe", "vob", "ts", "m2ts", "mts", "mxf", "dv", "mjpeg", "m2v"], engine: "FFmpeg"),
         Group(id: "audio", title: "Audio", extensions: ["mp3", "aac", "m4a", "wav", "aiff", "aif", "caf", "flac", "oga", "opus", "wma", "amr", "ac3", "eac3", "mka"], engine: "Apple and FFmpeg")
     ]

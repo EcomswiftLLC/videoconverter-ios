@@ -22,7 +22,7 @@ struct ConversionPreset: Identifiable, Equatable {
             spec: OutputSpec(format: .mp4, videoCodec: .hevc, audioCodec: .aac, quality: .high)
         ),
         ConversionPreset(
-            id: "android", title: "Android", subtitle: "H.264 720p. Light on storage.", symbol: "smartphone",
+            id: "android", title: "Compact MP4", subtitle: "H.264 720p. Light on storage.", symbol: "smartphone",
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, resolution: .hd720, quality: .balanced)
         ),
         ConversionPreset(
@@ -30,7 +30,7 @@ struct ConversionPreset: Identifiable, Equatable {
             spec: OutputSpec(format: .webm, videoCodec: .vp9, audioCodec: .opus, resolution: .hd1080, quality: .balanced)
         ),
         ConversionPreset(
-            id: "windows", title: "Windows", subtitle: "WMV for older PCs and Office.", symbol: "pc",
+            id: "windows", title: "WMV", subtitle: "For older PCs and Office.", symbol: "pc",
             spec: OutputSpec(format: .wmv, videoCodec: .wmv2, audioCodec: .wmav2, resolution: .hd720, quality: .high)
         ),
         ConversionPreset(

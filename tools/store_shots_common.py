@@ -35,11 +35,11 @@ SLIDES = [
     ("audio-extract", ["Extract audio", "as MP3."], "Or M4A, WAV, FLAC, OGG and Opus."),
     ("gif-maker", ["Turn clips", "into GIFs."], "Palette-optimised GIF, WebP and APNG."),
     ("queue", ["Batch convert", "in one go."], "Progress for every file in the queue."),
-    ("presets", ["Free, fast", "presets."], "iPhone, Android, web, Windows and DVD."),
+    ("presets", ["Fast presets,", "one tap."], "iPhone, iPad, web, TV, DVD and editing."),
     ("advanced", ["Full control", "when you want it."], "Codec, resolution, frame rate and trim."),
-    ("result", ["Save or share,", "no watermark."], "Free, with one short ad per export."),
+    ("result", ["Save or share,", "no watermark."], "Save to Photos or Files, or share it."),
     ("formats-guide", ["Know which", "format to pick."], "A plain guide to what each one is for."),
-    ("home-filled", ["Honest and private:", "on-device."], "No account, no uploads. Free, with ads."),
+    ("home-filled", ["Honest and private:", "on-device."], "No account and no uploads."),
 ]
 
 # The slide that carries the app icon above its headline (the brand slide).

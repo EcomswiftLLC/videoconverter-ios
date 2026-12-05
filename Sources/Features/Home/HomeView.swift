@@ -28,7 +28,7 @@ struct HomeView: View {
         ("Video to GIF", "Looping, shareable", .gif, "photo.on.rectangle.angled"),
         ("MOV to MP4", "Works everywhere", .mp4, "play.rectangle"),
         ("WebM to MP4", "Plays on iPhone and iPad", .mp4, "globe"),
-        ("Any to AVI", "For Windows PCs", .avi, "pc")
+        ("Any to AVI", "For older PCs", .avi, "pc")
     ]
 
     var body: some View {
