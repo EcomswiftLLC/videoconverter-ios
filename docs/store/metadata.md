@@ -21,7 +21,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Marketing URL | https://ecomswiftllc.github.io/fluxa/ | |
 | Privacy Policy URL | https://ecomswiftllc.github.io/fluxa/privacy/ | |
 | Terms of Use | https://ecomswiftllc.github.io/fluxa/terms/ (add as a link in the description area or EULA field if wanted; Apple's standard EULA applies by default) | |
-| Platforms | iPhone and iPad (universal), iOS 17.0 or later | |
+| Platforms | iPhone and iPad (universal), iOS 16.0 or later | |
 
 Fallback names if Apple says "Video Converter MP4 MKV: Fluxa" is taken: "Video Converter MP4 AVI: Fluxa" (30); "MP4 Video Converter: Fluxa" (26); "Video & Audio Converter: Fluxa" (30). Keep the keywords-first, brand-last pattern.
 
