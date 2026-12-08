@@ -53,9 +53,7 @@ struct FXButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == FXButtonStyle {
-    static var apPrimary: FXButtonStyle { FXButtonStyle(kind: .primary) }
     static var apPrimaryWide: FXButtonStyle { FXButtonStyle(kind: .primary, fullWidth: true) }
-    static var apSecondary: FXButtonStyle { FXButtonStyle(kind: .secondary) }
     static var apSecondaryWide: FXButtonStyle { FXButtonStyle(kind: .secondary, fullWidth: true) }
     static var apQuiet: FXButtonStyle { FXButtonStyle(kind: .quiet) }
 }
@@ -100,17 +98,6 @@ struct FXChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-}
-
-/// A group of chips that scrolls sideways.
-struct FXChipRow<Content: View>: View {
-    @ViewBuilder var content: () -> Content
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: FX.Space.s) { content() }
-                .padding(.horizontal, FX.Space.m)
-        }
     }
 }
 

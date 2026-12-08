@@ -46,13 +46,12 @@ enum FX {
     /// (see Settings > Open-source licences). All sizes follow the person's text size setting.
     enum Font {
         static let serifName = "InstrumentSerif-Regular"
-        static let serifItalicName = "InstrumentSerif-Italic"
         static let regularName = "Manrope-Regular"
         static let mediumName = "Manrope-Medium"
         static let semiboldName = "Manrope-SemiBold"
         static let boldName = "Manrope-Bold"
         /// Every bundled font file, registered at launch in case the Info.plist list is ever out of date.
-        static let bundled = ["InstrumentSerif-Regular", "InstrumentSerif-Italic", "Manrope-Regular", "Manrope-Medium", "Manrope-SemiBold", "Manrope-Bold"]
+        static let bundled = ["InstrumentSerif-Regular", "Manrope-Regular", "Manrope-Medium", "Manrope-SemiBold", "Manrope-Bold"]
 
         /// Instrument Serif is a narrow display face, so it is drawn a little larger than a text serif would be.
         private static let serifBoost: CGFloat = 1.1

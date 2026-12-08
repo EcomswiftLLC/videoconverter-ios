@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import StoreKit
 
 private struct PreviewTarget: Identifiable {
     let id = UUID()
@@ -12,10 +13,13 @@ struct ConvertView: View {
     @EnvironmentObject private var queue: ConversionQueue
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     var onDone: () -> Void
 
     @State private var toast: String?
     @State private var preview: PreviewTarget?
+    /// False once the person has left this screen.
+    @State private var onScreen = false
     @State private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 
     var body: some View {
@@ -25,8 +29,7 @@ struct ConvertView: View {
                 ForEach(queue.items) { item in
                     ResultCard(item: item,
                                onCancel: { queue.cancel(item) },
-                               onPreview: { url in preview = PreviewTarget(url: url) },
-                               gated: gated, toast: show)
+                               onPreview: { url in preview = PreviewTarget(url: url) })
                 }
                 if queue.hasFinished && queue.doneItems.count > 0 { batchActions }
                 if queue.isRunning {
@@ -68,8 +71,12 @@ struct ConvertView: View {
         .fullScreenCover(item: $preview) { target in
             PreviewPlayer(url: target.url) { preview = nil }
         }
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onAppear {
+            onScreen = true
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
         .onDisappear {
+            onScreen = false
             UIApplication.shared.isIdleTimerDisabled = false
             endBackgroundTask()
         }
@@ -127,7 +134,10 @@ struct ConvertView: View {
             VStack(spacing: FX.Space.s) {
                 Button {
                     gated {
-                        Exporting.share(urls: urls) { _ in RewardedGate.shared.exportEnded() }
+                        Exporting.share(urls: urls) { completed in
+                            RewardedGate.shared.exportEnded()
+                            if completed { succeeded() }
+                        }
                     }
                 } label: {
                     Label(queue.doneItems.count > 1 ? "Share all" : "Share", systemImage: "square.and.arrow.up")
@@ -140,7 +150,10 @@ struct ConvertView: View {
                         gated {
                             Exporting.saveToFiles(urls: urls) { saved in
                                 RewardedGate.shared.exportEnded()
-                                if saved { show("Saved to Files") }
+                                if saved {
+                                    show("Saved to Files")
+                                    succeeded()
+                                }
                             }
                         }
                     } label: {
@@ -156,7 +169,9 @@ struct ConvertView: View {
                                     let result = await Exporting.saveToPhotos(items: photoItems)
                                     RewardedGate.shared.exportEnded()
                                     switch result {
-                                    case .success(let n): show(n == 1 ? "Saved to Photos" : "Saved \(n) files to Photos")
+                                    case .success(let n):
+                                        show(n == 1 ? "Saved to Photos" : "Saved \(n) files to Photos")
+                                        if n > 0 { succeeded() }
                                     case .failure(let error): show(error.localizedDescription)
                                     }
                                 }
@@ -168,10 +183,11 @@ struct ConvertView: View {
                         .accessibilityIdentifier("savePhotos")
                     }
                 }
-                Text("Saving or sharing plays one short ad when one is ready.")
+                Text(AdDisclosure.export)
                     .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("adDisclosure")
             }
         }
     }
@@ -201,6 +217,12 @@ struct ConvertView: View {
         RewardedGate.shared.requestExport(action)
     }
 
+    /// A save or share finished: Apple's review prompt may follow, under `ReviewPolicy`.
+    private func succeeded() {
+        let ask = requestReview
+        ReviewPrompter.exportSucceeded(isStillShowing: { onScreen }, request: { ask() })
+    }
+
     private func show(_ text: String) {
         withAnimation { toast = text }
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -228,8 +250,6 @@ private struct ResultCard: View {
     @ObservedObject var item: ConversionItem
     var onCancel: () -> Void
     var onPreview: (URL) -> Void
-    var gated: (@escaping () -> Void) -> Void
-    var toast: (String) -> Void
     @EnvironmentObject private var queue: ConversionQueue
 
     var body: some View {

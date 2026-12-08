@@ -8,9 +8,9 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Name | Video Converter MP4 MKV: Fluxa | 30 of 30 |
 | Subtitle | Convert Any Video & Audio | 25 of 30 |
 | Home screen name | Fluxa | short on purpose, long names truncate |
-| Promotional text | see below | 136 of 170 |
+| Promotional text | see below | 125 of 170 |
 | Keywords | avi,mov,webm,wmv,flv,3gp,mpg,gif,mp3,m4a,wav,flac,ogg,hevc,h264,extract,format,file,change,transcode | 100 of 100 |
-| Description | see below | 3181 of 4000 |
+| Description | see below | 3276 of 4000 |
 | What's New (1.0) | see below | 226 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
@@ -31,13 +31,13 @@ Combinations such as "mkv to mp4", "avi converter" or "extract audio" are formed
 these single words, so `video`, `converter`, `audio`, `mp4` and `mkv` are not repeated in the keyword field.
 Store copy names no other app or service (checked in code), because Apple rejects third-party trademarks in metadata.
 
-## Promotional text (136 of 170)
+## Promotional text (125 of 170)
 
 ```
 MKV, AVI, WebM, MOV and more to MP4, or audio to MP3, in a few taps. No account, and every file stays on your iPhone or iPad.
 ```
 
-## Description (3181 of 4000)
+## Description (3276 of 4000)
 
 Honest wording: no star or review claims, no competitor names, no "AI", no claim a test cannot prove, and the ad model stated plainly.
 
@@ -55,9 +55,10 @@ Universal MP4, iPhone and iPad, Compact MP4, Web (WebM), WMV for older PCs, Old 
 
 FULL CONTROL WHEN YOU WANT IT
 - Video codec: H.264 and HEVC with hardware encoding, VP9, VP8, MPEG-4, MPEG-2, WMV, Motion JPEG, ProRes and Theora, depending on the format
-- Resolution from 4K down to 360p or a custom size, frame rate, quality or bitrate
-- Audio codec, bitrate and sample rate
-- Trim, rotate and flip, keep or remove metadata, and convert HDR to standard colour
+- Resolution from 4K down to 360p, frame rate and quality level
+- Audio codec and bitrate, plus sample rate for audio files
+- Trim a single file, rotate and flip video, and remove location and camera details
+- iPhone HDR video that is re-encoded to MP4 or MOV comes out in standard colour
 
 EXTRACT AUDIO
 Save the sound of any video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3. Audio files can be converted between these formats too.
@@ -84,7 +85,7 @@ PRIVATE BY DESIGN
 Every file is converted on your device with Apple's media frameworks and the open-source FFmpeg libraries. Nothing is uploaded, there is no account, and we run no analytics of our own.
 
 FREE, WITH ADS
-Fluxa is free, with no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share, one short video that you choose to watch. One watched ad covers the whole export, even a batch, and further exports for 2 minutes. If no ad is available, your export goes ahead anyway. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
+Fluxa is free, with no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. One watched ad covers the whole export, even a batch, and further exports for 2 minutes. If no ad is available, your export goes ahead anyway. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```
@@ -92,7 +93,7 @@ Questions or ideas? Write to support@ecomswiftllc.com.
 Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `Sources/Model/Formats.swift` while the app was still being built. RE-VERIFY against the shipped build before submitting and edit the copy if anything was cut:
 - Output formats = `OutputFormat` (12 video, 9 audio, 3 animated image). Input lists = `InputFormats.groups` plus SPEC (AV1/VP8/VP9 decode, DivX/XviD, RM/RMVB).
 - Video codecs listed = `VideoCodec` minus H.263 (only offered for 3GP). Audio codecs per container = `OutputFormat.audioCodecs`.
-- The 10 presets (SPEC "Presets"), resolutions 4K/1440/1080/720/480/360/custom, fps, quality/bitrate, trim, rotate/flip, metadata keep/strip, HDR to SDR (SPEC "Advanced"): confirm each exists in the Convert screen.
+- The 10 presets (SPEC "Presets"), resolutions 4K/1440/1080/720/480/360, fps, quality level, audio bitrate and sample rate, trim (single file), rotate/flip, removing location and camera details, standard colour for HDR re-encoded by Apple's encoder: all checked against the Convert screen.
 - Remux "re-wraps in seconds, no loss" = the engine chooser's remux path. Batch queue with per-file progress. iPad drag and drop.
 - Not claimed on purpose: Share Extension, subtitle burn-in, AV1 encode (SPEC says v2 or later). Add them only once shipped.
 - Rewarded ad: one watched ad covers the export it pays for and 2 minutes after it ends (`RewardedPolicy.graceInterval`), so a batch export is one ad.
@@ -103,26 +104,41 @@ Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `
 Welcome to Fluxa. Convert videos between MP4, MOV, MKV, AVI, WebM and more, extract audio as MP3, M4A or WAV, turn clips into GIFs, and convert a whole batch at once. Free, with no account, and everything stays on your device.
 ```
 
-## App Review notes (2165 of 4000)
+## App Review notes (3303 of 4000)
 
 ```
-Fluxa converts video and audio files between formats on the device. There is no account, no login and no demo credentials. Everything works on first launch.
+Fluxa converts video and audio files on the device. No account, no login, no demo credentials. English only.
 
-How to test:
-1. On Home, tap Choose a video and pick any video from Photos (or open a file from Files). On iPad you can also drag a file onto the drop zone.
-2. On the Convert screen, tap MP4 in the format grid (or a preset such as Universal MP4), then tap Convert. Progress is shown in the queue.
-3. When it finishes, tap Save or Share. The app offers one opt-in rewarded video ("Watch a short ad to export"). Watch it, or, if no ad is available, the export goes ahead for free.
-4. Other things to try: Audio > MP3 to extract the sound, GIF in the Animated image group, Advanced for codec, resolution and trim, and the Formats guide.
+FIRST RUN
+Welcome screen, then "Get started". Only after that: Google's consent form where the law requires it, then, if ads are allowed, the iOS tracking prompt. Everything works whatever you answer.
 
-Ads: the app is free and supported by Google AdMob. A banner appears on Home only. Before a save or share, the app offers one opt-in rewarded video; one watched ad covers that export (a whole batch counts as one) and further exports for 2 minutes. If no ad is available (offline, no fill, consent pending), the export goes ahead without one. There are no in-app purchases, no subscriptions and no watermark. A Google UMP consent form may appear first where required, followed by the App Tracking Transparency prompt; the app works the same whichever choice is made.
+QUICK TEST (no files needed)
+1. Home, "No file at hand?": tap Waterfall (MP4), Beach waves (MKV) or Night smoke (AVI).
+2. Choose a format tile, then "Convert to ...".
+3. On the result screen tap Share, Save to Files or Save to Photos.
 
-Limits: DRM-protected files (for example films bought or rented from a store) and encrypted files cannot be converted. The app shows a clear message explaining this instead of failing silently.
+ADS
+A banner at the end of the Home screen's scroll. When you save or share, if a rewarded ad is available the app asks "Watch a short ad to export" (Watch ad or Not now). Not now saves nothing. One watched ad covers that export (a batch counts as one) and further exports for 2 minutes. If no ad is available (offline, no fill, ads not allowed), the export just runs. Closing an ad early exports nothing. Converting never needs an ad.
 
-Permissions: Photos (the system photo picker for reading, add-only access to save results) and Tracking (App Tracking Transparency, for ads). The app does not use the camera, the microphone or location.
+EVERY SCREEN AND TOOL
+Home: Choose files; Choose from Photos; six "Popular conversions" tiles (each picks the target, then opens Files); three sample clips; "See all" (Formats guide); gear (Settings). Files can also be sent to Fluxa from another app's share or "Open in" menu once past the welcome screen. iPad: drag and drop files onto Home.
+Convert screen: several files make a queue, the x removes one. "Formats guide" link. Convert to: Video, Audio or Animated image tiles. Ten quick presets (scroll sideways). Video: size, quality, video and audio codec menus. Audio: codec, bitrate, sample rate. Animation: width, frame rate, loop; GIF also colours and dither. "Advanced" (tap to open): for video frame rate, audio bitrate, rotate, flip, remove sound; for all, remove location and camera details; Trim appears only with a single file longer than 1 second.
+Progress screen: Cancel per file, Cancel all.
+Result screen: Preview (MP4, MOV, M4V, 3GP, M4A, WAV, AIFF, CAF, MP3), Share, Save to Files, Save to Photos (MP4, MOV, M4V, 3GP, GIF only), Convert to another format, Done.
+Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear temporary files, Support, Supported formats, Email us, Rate Fluxa (opens the App Store review page), licences, version.
+On iPad-width screens the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
 
-Privacy: files are converted on the device and never uploaded. The only network traffic is the Google Mobile Ads SDK. Privacy policy: https://ecomswiftllc.github.io/fluxa/privacy/
+RATING PROMPT
+Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, not within 60 seconds of an ad, at most once per version and 120 days apart. Apple decides whether it appears.
 
-Open source: Fluxa uses the FFmpeg libraries under the LGPL 2.1 or later, linked as dynamic frameworks. Notices and the source offer are in Settings > Open-source licences and at https://ecomswiftllc.github.io/fluxa/licenses/
+LIMITS
+DRM-protected and password-locked files cannot be converted; the app says so. Subtitles are not copied; only the first audio track is kept. HEVC encoding depends on the device. The standard-colour note for HDR appears only when Apple's encoder does the conversion.
+
+PERMISSIONS
+Add-only Photos access (Save to Photos) and Tracking (for ads). No camera, microphone or location.
+
+PRIVACY AND OPEN SOURCE
+Files are never uploaded; network traffic is from the Google Mobile Ads and consent SDKs and links you tap. FFmpeg libraries (LGPL 2.1 or later), dynamically linked; notices in Settings and at https://ecomswiftllc.github.io/fluxa/licenses/
 ```
 
 Contact for review (App Store Connect form): the owner's name, phone and the support address. Sign-in required: No (do not tick it, no demo account).

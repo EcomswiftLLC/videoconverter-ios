@@ -92,15 +92,15 @@ TOKENS_OUT = ["MP4", "MOV", "MKV", "WebM", "AVI", "WMV", "MPG", "MP3", "M4A", "W
 
 PRESETS = [
     ("Universal MP4", "H.264 and AAC, plays on nearly anything"),
-    ("iPhone and iPad", "Made for Apple devices and Photos"),
-    ("Android", "MP4 that Android phones open"),
-    ("Web", "WebM with VP9 for browsers"),
-    ("Windows", "WMV or AVI for older PCs"),
-    ("Old TV or DVD player", "MPG or AVI for older players"),
+    ("Fix won't play", "Re-made as H.264 and AAC in MP4"),
+    ("iPhone and iPad", "HEVC in MP4, smaller and sharp"),
+    ("Compact MP4", "H.264 at 720p, light on storage"),
+    ("Web (WebM)", "VP9 and Opus for browsers"),
+    ("WMV", "For older PCs and Office"),
+    ("Old TV and DVD player", "MPEG-2 in MPG"),
     ("Editing", "ProRes in MOV for editing apps"),
     ("GIF", "A silent loop for chats"),
-    ("Audio only", "The sound as MP3, M4A or WAV"),
-    ("Fix won't play", "Re-made as H.264 and AAC in MP4"),
+    ("Audio only", "The sound as MP3"),
 ]
 
 
@@ -354,7 +354,7 @@ def build_index():
         <ul class="presets">
 {presets}
         </ul>
-        <p>Want more control? Advanced settings cover the video and audio codec, resolution from 4K down to 360p, frame rate, quality or bitrate, sample rate, trim, rotate and flip, metadata, and HDR to standard colour.</p>
+        <p>Want more control? Advanced settings cover the video and audio codec, resolution from 4K down to 360p, frame rate, quality level, audio bitrate and sample rate, trim, rotate and flip, and removing location and camera details.</p>
       </div>
     </div>
   </section>

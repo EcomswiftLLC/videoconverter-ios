@@ -178,14 +178,15 @@ struct SetupView: View {
     var onOpenGuide: () -> Void = {}
     /// Opens the progress screen. The home stack pushes it: mixing a second kind of navigation destination into that stack freezes iOS 16.
     var onConvert: () -> Void = {}
-    /// Debug screenshots only: starts with the advanced options open.
+    #if DEBUG
+    /// Screenshot runs only: starts with the advanced options open.
     var startAdvancedOpen = false
-    /// Debug screenshots only: scrolls this section to the top once the screen is up.
+    /// Screenshot runs only: scrolls this section to the top once the screen is up.
     var debugScrollTo: String? = nil
+    #endif
 
     @State private var category: FormatCategory = .video
     @State private var advancedOpen = false
-    @State private var startedOnce = false
     @State private var converting = false   // true while the progress screen is on top
     var body: some View {
         GeometryReader { geo in
@@ -232,6 +233,7 @@ struct SetupView: View {
                     }
                 }
             }
+            #if DEBUG
             .onAppear {
                 if let target = debugScrollTo {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
@@ -239,6 +241,7 @@ struct SetupView: View {
                     }
                 }
             }
+            #endif
             }
         }
         .apScreen()
@@ -250,7 +253,9 @@ struct SetupView: View {
         }
         .onAppear {
             category = queue.spec.format.category
+            #if DEBUG
             if startAdvancedOpen { advancedOpen = true }
+            #endif
             converting = false
         }
     }
@@ -457,9 +462,6 @@ struct SetupView: View {
             Toggle("Smooth gradients (dither)", isOn: $queue.spec.gif.dither).toggleStyle(FXToggleStyle())
         }
         Toggle("Loop forever", isOn: $queue.spec.gif.loops).toggleStyle(FXToggleStyle())
-        if !queue.ffmpegAvailable && queue.spec.format == .gif {
-            Text("Colour and smoothing choices apply when the extended engine is available.").font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
-        }
     }
 
     // MARK: Advanced

@@ -24,7 +24,6 @@ final class ConversionItem: ObservableObject, Identifiable {
 
     @Published var state: State = .probing
     @Published var probe: MediaProbe?
-    @Published var probeError: ConversionError?
     @Published var progress: Double = 0
     @Published var speed: Double?
     @Published var resultURL: URL?
@@ -62,7 +61,6 @@ final class ConversionQueue: ObservableObject {
     @Published private(set) var items: [ConversionItem] = []
     @Published var spec = OutputSpec()
     @Published private(set) var isRunning = false
-    @Published var notice: String?
 
     private let service: ConversionService
     private var runner: Task<Void, Never>?
@@ -73,7 +71,6 @@ final class ConversionQueue: ObservableObject {
 
     var ffmpegAvailable: Bool { service.ffmpegAvailable }
 
-    var readyItems: [ConversionItem] { items.filter { $0.probe != nil } }
     var doneItems: [ConversionItem] { items.filter { $0.state == .done } }
     var hasFinished: Bool { !items.isEmpty && items.allSatisfy { $0.isFinished } }
     var anyProbing: Bool { items.contains { $0.state == .probing } }
@@ -131,11 +128,9 @@ final class ConversionQueue: ObservableObject {
                     item.thumbnail = await Thumbnailer.thumbnail(for: item.sourceURL, probe: probe)
                 }
             } catch let error as ConversionError {
-                item.probeError = error
                 item.state = .failed(error)
             } catch {
                 let mapped = ConversionError.unreadable(error.localizedDescription)
-                item.probeError = mapped
                 item.state = .failed(mapped)
             }
         }

@@ -1,27 +1,6 @@
 import SwiftUI
 
-/// The glass panel: a blurred, lightly tinted surface with a hairline edge. Used for the editor panels,
-/// the export sheet and cards that sit over a photo. Never used for plain list rows.
-struct FXGlass: ViewModifier {
-    var radius: CGFloat = FX.Radius.panel
-    var tint: Double = 0.72
-
-    func body(content: Content) -> some View {
-        content.background {
-            let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-            shape
-                .fill(.ultraThinMaterial)
-                .overlay(shape.fill(FX.Palette.carbon.opacity(tint)))
-                .overlay(shape.strokeBorder(FX.Palette.line, lineWidth: 1))
-        }
-    }
-}
-
 extension View {
-    func fxGlass(radius: CGFloat = FX.Radius.panel, tint: Double = 0.72) -> some View {
-        modifier(FXGlass(radius: radius, tint: tint))
-    }
-
     /// On iPad, keeps reading content a comfortable width and centred. On iPhone it changes nothing.
     func readableWidth(_ width: CGFloat = 680) -> some View {
         frame(maxWidth: width).frame(maxWidth: .infinity)

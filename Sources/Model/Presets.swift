@@ -14,7 +14,7 @@ struct ConversionPreset: Identifiable, Equatable {
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, resolution: .hd1080, quality: .high)
         ),
         ConversionPreset(
-            id: "fix", title: "Fix \"won't play\"", subtitle: "Re-wrap to a file every device opens.", symbol: "wrench.and.screwdriver.fill",
+            id: "fix", title: "Fix \"won't play\"", subtitle: "H.264 and AAC in MP4, for any device.", symbol: "wrench.and.screwdriver.fill",
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, quality: .high)
         ),
         ConversionPreset(
@@ -22,7 +22,7 @@ struct ConversionPreset: Identifiable, Equatable {
             spec: OutputSpec(format: .mp4, videoCodec: .hevc, audioCodec: .aac, quality: .high)
         ),
         ConversionPreset(
-            id: "android", title: "Compact MP4", subtitle: "H.264 720p. Light on storage.", symbol: symbolCompat("smartphone", else: "iphone"),
+            id: "compact", title: "Compact MP4", subtitle: "H.264 720p. Light on storage.", symbol: symbolCompat("smartphone", else: "iphone"),
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, resolution: .hd720, quality: .balanced)
         ),
         ConversionPreset(
@@ -134,7 +134,7 @@ enum BitrateEstimator {
             } else {
                 let out = outputSize(sourceWidth: video.displaySize.width, sourceHeight: video.displaySize.height, resolution: spec.resolution)
                 let fps = min(spec.fps ?? video.fps, max(video.fps, 1))
-                let kbps = spec.videoBitrateKbps ?? videoKbps(codec: spec.resolvedVideoCodec ?? .h264, width: out.width, height: out.height, fps: fps, quality: spec.quality)
+                let kbps = videoKbps(codec: spec.resolvedVideoCodec ?? .h264, width: out.width, height: out.height, fps: fps, quality: spec.quality)
                 videoBytes = Double(kbps) * 1000 / 8 * seconds
             }
             var audioBytes = 0.0

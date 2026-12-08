@@ -23,9 +23,6 @@ enum VideoCodec: String, CaseIterable, Codable, Hashable {
         }
     }
 
-    /// Codecs Apple's AVFoundation can encode in hardware or software on every supported device.
-    var isNativeEncodable: Bool { self == .h264 || self == .hevc }
-
     /// The FFmpeg encoder name.
     var ffmpegEncoder: String {
         switch self {
@@ -199,43 +196,8 @@ enum OutputFormat: String, CaseIterable, Codable, Hashable, Identifiable {
         }
     }
 
-    var utType: UTType {
-        switch self {
-        case .mp4: return .mpeg4Movie
-        case .mov: return .quickTimeMovie
-        case .m4v: return UTType("com.apple.m4v-video") ?? .mpeg4Movie
-        case .threeGP: return UTType("public.3gpp") ?? .movie
-        case .mkv: return UTType("org.matroska.mkv") ?? UTType(filenameExtension: "mkv") ?? .movie
-        case .webm: return UTType("org.webmproject.webm") ?? UTType(filenameExtension: "webm") ?? .movie
-        case .avi: return .avi
-        case .flv: return UTType("com.adobe.flash-video") ?? UTType(filenameExtension: "flv") ?? .movie
-        case .wmv: return UTType("com.microsoft.windows-media-wmv") ?? UTType(filenameExtension: "wmv") ?? .movie
-        case .mpg: return .mpeg
-        case .ts: return UTType("public.mpeg-2-transport-stream") ?? UTType(filenameExtension: "ts") ?? .movie
-        case .ogv: return UTType(filenameExtension: "ogv") ?? .movie
-        case .m4a: return .mpeg4Audio
-        case .mp3: return .mp3
-        case .wav: return .wav
-        case .aiff: return .aiff
-        case .caf: return UTType("com.apple.coreaudio-format") ?? .audio
-        case .flac: return UTType("org.xiph.flac") ?? UTType(filenameExtension: "flac") ?? .audio
-        case .ogg: return UTType("org.xiph.ogg-audio") ?? UTType(filenameExtension: "ogg") ?? .audio
-        case .opus: return UTType(filenameExtension: "opus") ?? .audio
-        case .ac3: return UTType(filenameExtension: "ac3") ?? .audio
-        case .gif: return .gif
-        case .webp: return .webP
-        case .apng: return .png
-        }
-    }
-
     /// Video codecs the container can hold, best first. The first one is the default.
     var videoCodecs: [VideoCodec] {
-        let all = allVideoCodecs
-        // Theora is only offered when the linked FFmpeg can encode it (the same switch that hides OGV).
-        return self != .ogv && OutputFormat.unavailable.contains(.ogv) ? all.filter { $0 != .theora } : all
-    }
-
-    private var allVideoCodecs: [VideoCodec] {
         switch self {
         case .mp4, .m4v: return [.h264, .hevc, .mpeg4, .vp9]
         case .mov: return [.h264, .hevc, .prores, .mjpeg, .mpeg4]
@@ -289,20 +251,6 @@ enum OutputFormat: String, CaseIterable, Codable, Hashable, Identifiable {
         }
     }
 
-    var avFileTypeName: String? {
-        switch self {
-        case .mp4: return "public.mpeg-4"
-        case .mov: return "com.apple.quicktime-movie"
-        case .m4v: return "com.apple.m4v-video"
-        case .threeGP: return "public.3gpp"
-        case .m4a: return "com.apple.m4a-audio"
-        case .wav: return "com.microsoft.waveform-audio"
-        case .aiff: return "public.aiff-audio"
-        case .caf: return "com.apple.coreaudio-format"
-        default: return nil
-        }
-    }
-
     var summary: String {
         switch self {
         case .mp4: return "Plays almost everywhere. The safe choice."
@@ -332,11 +280,8 @@ enum OutputFormat: String, CaseIterable, Codable, Hashable, Identifiable {
         }
     }
 
-    /// Outputs the linked FFmpeg cannot write (set once at launch from its encoder list), hidden from every picker.
-    nonisolated(unsafe) static var unavailable: Set<OutputFormat> = []
-
     static func formats(in category: FormatCategory) -> [OutputFormat] {
-        allCases.filter { $0.category == category && !unavailable.contains($0) }
+        allCases.filter { $0.category == category }
     }
 }
 
@@ -372,10 +317,6 @@ enum InputFormats {
         }
         return types
     }
-
-    static let audioOnlyExtensions: Set<String> = ["mp3", "aac", "m4a", "wav", "aiff", "aif", "caf", "flac", "oga", "opus", "wma", "amr", "ac3", "eac3", "mka"]
-
-    static func isAudioOnlyExtension(_ ext: String) -> Bool { audioOnlyExtensions.contains(ext.lowercased()) }
 
     /// Extensions AVFoundation opens on its own. Everything else needs the FFmpeg engine.
     static let appleExtensions: Set<String> = ["mp4", "mov", "m4v", "3gp", "3g2", "qt", "m4a", "mp3", "wav", "aiff", "aif", "caf", "aac", "ac3", "eac3", "amr", "heic", "hevc"]

@@ -167,19 +167,6 @@ final class FFmpegBuilderTests: XCTestCase {
         XCTAssertEqual(value(after: "-c:a", in: a), "pcm_s16le")
     }
 
-    func testHDRToneMapOnlyWithZscale() throws {
-        var probe = Samples.probe(video: .hevc, audio: .aac, native: true, hdr: true)
-        probe.video?.isHDR = true
-        var spec = OutputSpec(format: .mp4, videoCodec: .h264)
-        spec.tonemapHDR = true
-        let planned = try FormatMatrix.plan(probe: probe, spec: spec, ffmpegAvailable: true)
-        let job = TranscodeJob(id: UUID(), source: URL(fileURLWithPath: "/in"), probe: probe, spec: spec, plan: planned, output: URL(fileURLWithPath: "/out.mp4"))
-        let without = FFmpegCommandBuilder.arguments(job: job, capabilities: FFmpegCapabilities(hasZscale: false))
-        let with = FFmpegCommandBuilder.arguments(job: job, capabilities: FFmpegCapabilities(hasZscale: true))
-        XCTAssertFalse((value(after: "-vf", in: without) ?? "").contains("tonemap"))
-        XCTAssertTrue((value(after: "-vf", in: with) ?? "").contains("tonemap"))
-    }
-
     // MARK: Probe parser
 
     func testParsesATypicalMKVProbe() throws {

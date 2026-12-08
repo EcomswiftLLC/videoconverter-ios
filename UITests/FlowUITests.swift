@@ -46,6 +46,7 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 180), "the conversion should finish and show the result")
         attach(app, "04-result")
         XCTAssertTrue(app.buttons["shareAll"].exists || app.buttons["saveFiles"].exists, "result actions")
+        XCTAssertTrue(app.staticTexts["adDisclosure"].exists, "the ad sentence is shown whether or not an ad loaded")
     }
 
     func testAudioExtractionFromSample() throws {

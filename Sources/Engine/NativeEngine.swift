@@ -346,7 +346,7 @@ final class NativeEngine: TranscodeEngine {
         output.alwaysCopiesSampleData = false
 
         let codec = job.plan.videoCodec ?? spec.resolvedVideoCodec ?? .h264
-        let kbps = spec.videoBitrateKbps ?? BitrateEstimator.videoKbps(codec: codec, width: out.width, height: out.height, fps: fps, quality: spec.quality)
+        let kbps = BitrateEstimator.videoKbps(codec: codec, width: out.width, height: out.height, fps: fps, quality: spec.quality)
         var compression: [String: Any] = [
             AVVideoAverageBitRateKey: kbps * 1000,
             AVVideoExpectedSourceFrameRateKey: Int(fps.rounded()),

@@ -1,9 +1,17 @@
 import SwiftUI
-import StoreKit
+
+/// The sentence shown wherever saving or sharing is offered, and in onboarding and Settings.
+enum AdDisclosure {
+    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
+}
+
+enum AppLinks {
+    /// The App Store page, opened at "Write a Review".
+    static let writeReview = URL(string: "https://apps.apple.com/app/id6836751803?action=write-review")!
+}
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.requestReview) private var requestReview
     @ObservedObject private var ads = AdsManager.shared
     @State private var cleared = false
 
@@ -45,7 +53,7 @@ struct SettingsView: View {
                         FXHairline()
                         link("Email us", symbol: "envelope", url: mailURL)
                         FXHairline()
-                        row("Rate Fluxa", symbol: "star") { requestReview() }
+                        link("Rate Fluxa", symbol: "star", url: AppLinks.writeReview)
                     }
 
                     section("Open-source licences") {
@@ -63,11 +71,12 @@ struct SettingsView: View {
                         FXRow(title: "Version", symbol: "info.circle", value: version, showsChevron: false)
                             .accessibilityElement(children: .combine)
                         FXHairline()
-                        Text("Files can't be converted if they are protected by DRM. Ads are shown on the Home screen and before you save or share a converted file.")
+                        Text("Files protected by DRM can't be converted. Fluxa is free and shows ads, including a banner on the Home screen. \(AdDisclosure.export)")
                             .font(FX.Font.caption)
                             .foregroundStyle(FX.Palette.mist)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, FX.Space.s)
+                            .accessibilityIdentifier("adDisclosure")
                     }
                 }
                 .padding(.horizontal, FX.Space.m)

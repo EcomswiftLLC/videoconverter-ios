@@ -66,7 +66,7 @@ struct RewardedPolicy: Equatable {
     static let maxWait: TimeInterval = 6
 }
 
-/// Fluxa is free. Saving or sharing a finished photo is paid for by watching one short rewarded ad, which the person
+/// Fluxa is free. Saving or sharing a finished file is paid for by watching one short rewarded ad, which the person
 /// chooses to watch. When no ad is ready (offline, no fill, consent still pending) the export simply goes ahead.
 @MainActor
 final class RewardedGate: NSObject, FullScreenContentDelegate {
@@ -82,6 +82,8 @@ final class RewardedGate: NSObject, FullScreenContentDelegate {
     private let retryDelays: [UInt64] = [5, 15, 45]
 
     private var earned = false
+    /// True while a rewarded ad covers the screen (the review prompt waits for it).
+    private(set) var isAdOnScreen = false
     private var proceed: (() -> Void)?
     /// Set when an ad is closed before its reward, until the replacement ad is ready (or the person gave up waiting).
     private var earlyCloseReloadPending = false
@@ -218,6 +220,7 @@ final class RewardedGate: NSObject, FullScreenContentDelegate {
         self.ad = nil
         earned = false
         proceed = action
+        isAdOnScreen = true
         ad.present(from: presenter) { [weak self] in
             self?.earned = true
         }
@@ -226,6 +229,8 @@ final class RewardedGate: NSObject, FullScreenContentDelegate {
     // MARK: FullScreenContentDelegate
 
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+        isAdOnScreen = false
+        ReviewTracker.shared.recordAdDismissed()
         let action = proceed
         proceed = nil
         if earned {
@@ -258,6 +263,7 @@ final class RewardedGate: NSObject, FullScreenContentDelegate {
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
         AdsLog.logger.info("Rewarded ad failed to present: \(error.localizedDescription, privacy: .public)")
         // The ad is what failed, not the person: let the export through.
+        isAdOnScreen = false
         let action = proceed
         proceed = nil
         earned = false

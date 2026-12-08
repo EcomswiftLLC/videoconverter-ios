@@ -162,3 +162,20 @@ enum TestClips {
         return sample
     }
 }
+
+extension OutputFormat {
+    /// The AVFoundation type a natively written file of this format has. Only the tests need it.
+    var avFileTypeName: String? {
+        switch self {
+        case .mp4: return "public.mpeg-4"
+        case .mov: return "com.apple.quicktime-movie"
+        case .m4v: return "com.apple.m4v-video"
+        case .threeGP: return "public.3gpp"
+        case .m4a: return "com.apple.m4a-audio"
+        case .wav: return "com.microsoft.waveform-audio"
+        case .aiff: return "public.aiff-audio"
+        case .caf: return "com.apple.coreaudio-format"
+        default: return nil
+        }
+    }
+}

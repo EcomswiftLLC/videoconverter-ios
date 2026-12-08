@@ -1,7 +1,6 @@
 import Foundation
 
-/// The seam between Fluxa and the LGPL FFmpeg build. A concrete bridge is provided by `FFmpegBridgeProvider` once the
-/// FFmpeg xcframework is linked; until then the app runs on Apple's engine only and says so honestly.
+/// The seam between Fluxa and the LGPL FFmpeg build that is linked into the app.
 protocol FFmpegBridge: AnyObject {
     var capabilities: FFmpegCapabilities { get }
     /// Runs one FFmpeg command in-process and blocks until it ends. Returns 0 on success.
@@ -24,8 +23,6 @@ final class FFmpegEngine: TranscodeEngine {
 
     init(bridge: FFmpegBridge) {
         self.bridge = bridge
-        // A format whose encoder is not in the linked library must not be offered as an output.
-        OutputFormat.unavailable = bridge.capabilities.encoders.contains("libtheora") || bridge.capabilities.encoders.isEmpty ? [] : [.ogv]
     }
 
     var capabilities: FFmpegCapabilities { bridge.capabilities }

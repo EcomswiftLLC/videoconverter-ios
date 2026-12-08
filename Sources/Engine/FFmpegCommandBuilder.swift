@@ -2,8 +2,6 @@ import Foundation
 
 /// What the linked FFmpeg build can do beyond the basics. Filled in by the engine from the real library.
 struct FFmpegCapabilities: Equatable {
-    /// libzimg is present, so HDR to SDR tone mapping works.
-    var hasZscale: Bool = false
     /// Encoders found in the build. Empty means "assume the standard Fluxa build".
     var encoders: Set<String> = []
 
@@ -109,7 +107,7 @@ enum FFmpegCommandBuilder {
         let codec = plan.videoCodec ?? spec.resolvedVideoCodec ?? .h264
         var args: [String] = ["-c:v", codec.ffmpegEncoder]
 
-        // Filters: rotate, flip, tone map, frame rate, scale, pixel format. The decoder already applies the stored rotation.
+        // Filters: rotate, flip, frame rate, scale, pixel format. The decoder already applies the stored rotation.
         var filters: [String] = []
         switch spec.rotation {
         case .none: break
@@ -118,9 +116,6 @@ enum FFmpegCommandBuilder {
         case .ccw90: filters.append("transpose=2")
         }
         if spec.flipHorizontal { filters.append("hflip") }
-        if video.isHDR && spec.tonemapHDR && capabilities.hasZscale {
-            filters.append("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv")
-        }
 
         var fps = min(spec.fps ?? video.fps, max(video.fps, 1))
         if codec == .mpeg2 {
@@ -147,7 +142,7 @@ enum FFmpegCommandBuilder {
         filters.append("format=\(pixelFormat)")
         args += ["-vf", filters.joined(separator: ",")]
 
-        let kbps = spec.videoBitrateKbps ?? BitrateEstimator.videoKbps(codec: codec, width: out.width, height: out.height, fps: fps, quality: spec.quality)
+        let kbps = BitrateEstimator.videoKbps(codec: codec, width: out.width, height: out.height, fps: fps, quality: spec.quality)
         switch codec {
         case .h264, .hevc:
             args += ["-b:v", "\(kbps)k", "-maxrate", "\(Int(Double(kbps) * 1.5))k", "-bufsize", "\(kbps * 2)k", "-allow_sw", "1"]

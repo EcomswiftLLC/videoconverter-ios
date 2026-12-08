@@ -7,6 +7,7 @@ struct FluxaApp: App {
 
     init() {
         FXAppearance.configure()
+        ReviewTracker.shared.recordSessionStart()
         // Converted files and imports left over from an earlier session are no longer needed.
         Workspace.clearAll()
     }

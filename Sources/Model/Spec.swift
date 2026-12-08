@@ -51,7 +51,6 @@ struct MediaProbe: Equatable {
 enum Resolution: Equatable, Hashable, Codable {
     case keep
     case uhd2160, qhd1440, hd1080, hd720, sd480, sd360
-    case custom(height: Int)
 
     static let standardChoices: [Resolution] = [.keep, .uhd2160, .qhd1440, .hd1080, .hd720, .sd480, .sd360]
 
@@ -65,7 +64,6 @@ enum Resolution: Equatable, Hashable, Codable {
         case .hd720: return 720
         case .sd480: return 480
         case .sd360: return 360
-        case .custom(let h): return max(16, h)
         }
     }
 
@@ -78,7 +76,6 @@ enum Resolution: Equatable, Hashable, Codable {
         case .hd720: return "720p"
         case .sd480: return "480p"
         case .sd360: return "360p"
-        case .custom(let h): return "\(h)p"
         }
     }
 }
@@ -144,14 +141,12 @@ struct OutputSpec: Equatable {
     var resolution: Resolution = .keep
     var fps: Double? = nil
     var quality: QualityLevel = .high
-    var videoBitrateKbps: Int? = nil
     var audioBitrateKbps: Int? = nil
     var audioSampleRate: Int? = nil
     var rotation: Rotation = .none
     var flipHorizontal: Bool = false
     var trim: ClosedRange<Double>? = nil
     var stripMetadata: Bool = false
-    var tonemapHDR: Bool = true
     var mute: Bool = false
     var gif: GifOptions = GifOptions()
 
@@ -170,7 +165,7 @@ struct OutputSpec: Equatable {
 
     /// True when the person asked for something that touches the picture, so video cannot be copied as it is.
     var altersPicture: Bool {
-        resolution != .keep || fps != nil || rotation != .none || flipHorizontal || trim != nil || videoBitrateKbps != nil
+        resolution != .keep || fps != nil || rotation != .none || flipHorizontal || trim != nil
     }
 
     /// True when the person asked for something that touches the sound, so audio cannot be copied as it is.

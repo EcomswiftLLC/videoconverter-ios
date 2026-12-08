@@ -21,7 +21,7 @@ enum ConversionError: Error, Equatable {
         case .unreadable: return "Can't open this file"
         case .noVideoTrack: return "No video in this file"
         case .noAudioTrack: return "No sound in this file"
-        case .needsAdvancedEngine: return "This format needs the full engine"
+        case .needsAdvancedEngine: return "This pair of formats isn't possible"
         case .unsupportedCombination: return "That combination isn't possible"
         case .diskFull: return "Not enough free space"
         case .cancelled: return "Cancelled"
@@ -42,7 +42,7 @@ enum ConversionError: Error, Equatable {
         case .noAudioTrack:
             return "This video has no audio track, so there is nothing to extract."
         case .needsAdvancedEngine:
-            return "Fluxa needs its extended converter for this pair of formats, and it isn't available in this build. Choose MP4, MOV, M4V, 3GP, M4A, WAV, AIFF, CAF or GIF."
+            return "Fluxa couldn't convert this file to that format. Choose another one, such as MP4 or M4A."
         case .unsupportedCombination(let detail):
             return detail
         case .diskFull:
@@ -226,7 +226,7 @@ enum FormatMatrix {
 
             let (engine, fallback) = try choose(nativeOK: nativeOK)
             var notes: [String] = []
-            if video.isHDR && spec.tonemapHDR && !copyVideo && targetVideo != .hevc {
+            if video.isHDR && !copyVideo && engine == .native {
                 notes.append("HDR colour is converted to standard colour.")
             }
             if probe.audio.count > 1 { notes.append("Keeps the first audio track.") }
@@ -242,19 +242,5 @@ enum FormatMatrix {
                 notes: notes
             )
         }
-    }
-
-    /// For the Formats guide and tests: how a given source codec pair reaches every output, ignoring the file itself.
-    /// Formats missing from the result are impossible for this source.
-    static func summary(for probe: MediaProbe, ffmpegAvailable: Bool = true) -> [OutputFormat: ConversionPlan] {
-        var result: [OutputFormat: ConversionPlan] = [:]
-        for format in OutputFormat.allCases {
-            var spec = OutputSpec()
-            spec.format = format
-            if let planned = try? FormatMatrix.plan(probe: probe, spec: spec, ffmpegAvailable: ffmpegAvailable) {
-                result[format] = planned
-            }
-        }
-        return result
     }
 }
