@@ -1,4 +1,4 @@
-Convert any video or audio file into the format you need, right on your iPhone or iPad. Fluxa opens MKV, AVI, WebM, WMV, FLV, MOV and dozens more, and saves them as MP4, MOV, MKV, WebM, AVI, MP3, GIF and other formats. It is free, there is no account, and your files never leave your device.
+Convert video and audio files into the format you need, right on your iPhone or iPad. Fluxa opens MKV, AVI, WebM, WMV, FLV, MOV and dozens more, and saves them as MP4, MOV, MKV, WebM, AVI, MP3, GIF and other formats. It is free, there is no account, and your files never leave your device.
 
 PICK A FORMAT, TAP CONVERT
 - Choose a video from Photos or Files, or drag it in on iPad

@@ -11,7 +11,7 @@ struct OnboardingView: View {
                 FluxaMark(lineWidth: 3.4).frame(width: 84, height: 84)
                 VStack(alignment: .leading, spacing: FX.Space.s) {
                     Text("Fluxa").font(FX.Font.title(20)).foregroundStyle(FX.Palette.glow)
-                    Text("Every video and audio format, one tap.").apDisplay(hSize == .regular ? 52 : 40)
+                    Text("Dozens of video and audio formats, one tap.").apDisplay(hSize == .regular ? 52 : 40)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                 }

@@ -10,7 +10,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Fluxa | short on purpose, long names truncate |
 | Promotional text | see below | 125 of 170 |
 | Keywords | avi,mov,webm,wmv,flv,3gp,mpg,gif,mp3,m4a,wav,flac,ogg,hevc,h264,extract,format,file,change,transcode | 100 of 100 |
-| Description | see below | 3276 of 4000 |
+| Description | see below | 3274 of 4000 |
 | What's New (1.0) | see below | 226 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
@@ -37,12 +37,12 @@ Store copy names no other app or service (checked in code), because Apple reject
 MKV, AVI, WebM, MOV and more to MP4, or audio to MP3, in a few taps. No account, and every file stays on your iPhone or iPad.
 ```
 
-## Description (3276 of 4000)
+## Description (3274 of 4000)
 
 Honest wording: no star or review claims, no competitor names, no "AI", no claim a test cannot prove, and the ad model stated plainly.
 
 ```
-Convert any video or audio file into the format you need, right on your iPhone or iPad. Fluxa opens MKV, AVI, WebM, WMV, FLV, MOV and dozens more, and saves them as MP4, MOV, MKV, WebM, AVI, MP3, GIF and other formats. It is free, there is no account, and your files never leave your device.
+Convert video and audio files into the format you need, right on your iPhone or iPad. Fluxa opens MKV, AVI, WebM, WMV, FLV, MOV and dozens more, and saves them as MP4, MOV, MKV, WebM, AVI, MP3, GIF and other formats. It is free, there is no account, and your files never leave your device.
 
 PICK A FORMAT, TAP CONVERT
 - Choose a video from Photos or Files, or drag it in on iPad

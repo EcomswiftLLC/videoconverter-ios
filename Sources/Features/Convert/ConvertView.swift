@@ -132,6 +132,13 @@ struct ConvertView: View {
                 FXSectionTitle(text: "All files")
             }
             VStack(spacing: FX.Space.s) {
+                // Above the first button, so it is read before anything is tapped.
+                Text(AdDisclosure.export)
+                    .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("adDisclosure")
+
                 Button {
                     gated {
                         Exporting.share(urls: urls) { completed in
@@ -183,11 +190,6 @@ struct ConvertView: View {
                         .accessibilityIdentifier("savePhotos")
                     }
                 }
-                Text(AdDisclosure.export)
-                    .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("adDisclosure")
             }
         }
     }

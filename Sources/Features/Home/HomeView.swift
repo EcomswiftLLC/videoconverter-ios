@@ -110,7 +110,7 @@ struct HomeView: View {
     private var hero: some View {
         VStack(alignment: .leading, spacing: FX.Space.l) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Convert any video or audio file.").apDisplay(hSize == .regular ? 44 : 36)
+                Text("Convert your video and audio files.").apDisplay(hSize == .regular ? 44 : 36)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text("MP4, MKV, AVI, MOV, WebM, GIF, MP3 and more. Fast, and it all happens on your device.")
