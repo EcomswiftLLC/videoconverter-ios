@@ -217,7 +217,7 @@ struct HomeView: View {
     private var formatStrip: some View {
         VStack(alignment: .leading, spacing: FX.Space.s) {
             HStack {
-                FXSectionTitle(text: "Every format")
+                FXSectionTitle(text: "Common formats")
                 Spacer()
                 Button("See all") { path.append(.guide) }
                     .font(FX.Font.label).foregroundStyle(FX.Palette.glow)
