@@ -6,7 +6,7 @@ PICK A FORMAT, TAP CONVERT
 - When the codecs already fit the new format, Fluxa just re-wraps the file: done in seconds, with no loss in quality
 - Your original file is never changed
 
-PRESETS FOR EVERY DEVICE
+PRESETS FOR COMMON NEEDS
 Universal MP4, iPhone and iPad, Compact MP4, Web (WebM), WMV for older PCs, Old TV and DVD player (MPG), Editing (ProRes MOV), GIF, Audio only, and Fix a video that will not play (re-made as H.264 and AAC in MP4).
 
 FULL CONTROL WHEN YOU WANT IT
@@ -17,7 +17,7 @@ FULL CONTROL WHEN YOU WANT IT
 - iPhone HDR video that is re-encoded to MP4 or MOV comes out in standard colour
 
 EXTRACT AUDIO
-Save the sound of any video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3. Audio files can be converted between these formats too.
+Save the sound of a video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3. Audio files can be converted between these formats too.
 
 GIFS AND ANIMATED IMAGES
 Turn a clip into a GIF with an optimised colour palette, or into animated WebP or APNG.

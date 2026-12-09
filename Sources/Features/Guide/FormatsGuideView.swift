@@ -47,12 +47,12 @@ struct FormatsGuideView: View {
 
                 section("Which should I pick?") {
                     VStack(alignment: .leading, spacing: FX.Space.m) {
-                        tip("Not sure", "MP4 with H.264. It plays on every phone, TV, browser and editor.")
+                        tip("Not sure", "MP4 with H.264. It plays almost everywhere: phones, TVs, browsers and editors.")
                         tip("Smallest size", "MP4 with HEVC, or WebM with VP9. Both need a fairly recent device to play.")
                         tip("Fastest", "If a file already holds H.264 and AAC, Fluxa only re-wraps it. That takes seconds and loses no quality.")
                         tip("Editing", "MOV with ProRes. Files are large, but editors love them.")
                         tip("Old gadgets", "AVI, WMV, MPG or 3GP, with a lower size such as 480p.")
-                        tip("Sound only", "MP3 plays everywhere. M4A is smaller at the same quality. FLAC and WAV keep everything.")
+                        tip("Sound only", "MP3 plays almost everywhere. M4A is smaller at the same quality. FLAC and WAV keep everything.")
                     }
                 }
 

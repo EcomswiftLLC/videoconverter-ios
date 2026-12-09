@@ -52,7 +52,7 @@ FORMATS_OUT = {
         ("MOV", "Apple's format. Best for editing on a Mac.", "H.264, HEVC, ProRes 422, Motion JPEG, MPEG-4", "AAC, Apple Lossless, PCM, MP3"),
         ("M4V", "MP4 for Apple TV and Apple's media apps.", "H.264, HEVC, MPEG-4, VP9", "AAC, MP3, AC-3, Apple Lossless"),
         ("3GP", "Tiny files for old phones and MMS.", "H.264, MPEG-4, H.263", "AAC, AMR"),
-        ("MKV", "Holds any codec, many audio tracks and subtitles.", "H.264, HEVC, VP9, VP8, MPEG-4, Theora", "AAC, Opus, Vorbis, MP3, FLAC, AC-3, PCM"),
+        ("MKV", "Holds many codecs. Fluxa keeps the first audio track and no subtitles.", "H.264, HEVC, VP9, VP8, MPEG-4, Theora", "AAC, Opus, Vorbis, MP3, FLAC, AC-3, PCM"),
         ("WebM", "Open web video for browsers and Android.", "VP9, VP8", "Opus, Vorbis"),
         ("AVI", "Classic Windows video, old players.", "MPEG-4, H.264, Motion JPEG, WMV 8", "MP3, AAC, AC-3, PCM"),
         ("FLV", "Flash video for legacy sites and tools.", "H.264, Sorenson H.263", "AAC, MP3"),
@@ -63,7 +63,7 @@ FORMATS_OUT = {
     ],
     "Audio": [
         ("M4A", "AAC audio. Great quality in small files.", "", "AAC, Apple Lossless"),
-        ("MP3", "Plays on every device ever made.", "", "MP3"),
+        ("MP3", "Plays almost everywhere.", "", "MP3"),
         ("WAV", "Uncompressed audio for editing.", "", "PCM"),
         ("AIFF", "Apple's uncompressed audio.", "", "PCM"),
         ("CAF", "Core Audio, for GarageBand and Logic.", "", "PCM"),
@@ -266,7 +266,7 @@ def specimen_html(root=""):
         <div class="file">
           <div class="doc-ico" aria-hidden="true">IN</div>
           <p class="fname" aria-hidden="true">lisbon-trip<span class="ext"><span class="roll">{spans}</span></span></p>
-          <p class="fmeta">The file you have, in almost any format</p>
+          <p class="fmeta">The file you have, in a format Fluxa reads</p>
         </div>
         <div class="flux" aria-hidden="true"><img src="{root}assets/fluxa-mark.svg" alt="" width="54" height="54"></div>
         <div class="file out">
@@ -311,7 +311,7 @@ def tokens(items, cls=""):
 
 
 def build_index():
-    title = "Video Converter MP4 MKV: Fluxa | Convert any video and audio"
+    title = "Video Converter MP4 MKV: Fluxa | Convert video and audio"
     desc = ("Free video converter for iPhone and iPad. Convert MKV, AVI, WebM, WMV, MOV and more to MP4, extract audio as "
             "MP3, make GIFs and convert in batches. Converted on your device, with no account.")
     faq_html = "\n".join(
@@ -323,7 +323,7 @@ def build_index():
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
       <div>
-        <h1 id="h1">Any video, in the format you need.</h1>
+        <h1 id="h1">Video and audio, in the format you need.</h1>
         <p class="lede">Fluxa converts video and audio files on your iPhone and iPad: MKV, AVI, WebM and dozens more to MP4, MOV, MP3, GIF and other formats. It is free, there is no account, and your files never leave your device.</p>
         <p class="status">Not on the App Store yet</p>
         <p class="small hero-note">There is no download link yet. See the <a href="formats/">supported formats</a>, or ask a question on the <a href="support/">support page</a>.</p>
@@ -364,7 +364,7 @@ def build_index():
       <h2 id="h-more">Audio, GIFs and whole batches</h2>
       <div class="section-body">
         <dl class="defs">
-          <div><dt>Extract audio</dt><dd>Save the sound of any video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3, or convert audio files between these formats.</dd></div>
+          <div><dt>Extract audio</dt><dd>Save the sound of a video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3, or convert audio files between these formats.</dd></div>
           <div><dt>GIFs and animated images</dt><dd>Turn a clip into a GIF with an optimised colour palette, or into an animated WebP or APNG.</dd></div>
           <div><dt>Batch convert</dt><dd>Add several files to the queue and convert them in one go, with progress for each file.</dd></div>
           <div><dt>Formats guide</dt><dd>Not sure what to pick? The app explains what each format is best for, in one line each.</dd></div>

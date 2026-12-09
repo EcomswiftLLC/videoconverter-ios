@@ -23,12 +23,12 @@ struct HomeView: View {
     @State private var pendingFormat: OutputFormat?
 
     private let popular: [(title: String, from: String, to: OutputFormat, symbol: String)] = [
-        ("MKV to MP4", "Fast, no quality loss", .mp4, "arrow.triangle.2.circlepath"),
+        ("MKV to MP4", "Lossless when the codecs fit", .mp4, "arrow.triangle.2.circlepath"),
         ("Video to MP3", "Extract the audio", .mp3, "waveform"),
         ("Video to GIF", "Looping, shareable", .gif, "photo.on.rectangle.angled"),
-        ("MOV to MP4", "Works everywhere", .mp4, "play.rectangle"),
+        ("MOV to MP4", "Plays almost everywhere", .mp4, "play.rectangle"),
         ("WebM to MP4", "Plays on iPhone and iPad", .mp4, "globe"),
-        ("Any to AVI", "For older PCs", .avi, "pc")
+        ("Video to AVI", "For older PCs", .avi, "pc")
     ]
 
     var body: some View {

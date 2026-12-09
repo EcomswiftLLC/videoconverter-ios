@@ -10,11 +10,11 @@ struct ConversionPreset: Identifiable, Equatable {
 
     static let all: [ConversionPreset] = [
         ConversionPreset(
-            id: "universal", title: "Universal MP4", subtitle: "H.264 + AAC. Plays everywhere.", symbol: "play.rectangle.fill",
+            id: "universal", title: "Universal MP4", subtitle: "H.264 + AAC. Plays almost everywhere.", symbol: "play.rectangle.fill",
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, resolution: .hd1080, quality: .high)
         ),
         ConversionPreset(
-            id: "fix", title: "Fix \"won't play\"", subtitle: "H.264 and AAC in MP4, for any device.", symbol: "wrench.and.screwdriver.fill",
+            id: "fix", title: "Fix \"won't play\"", subtitle: "H.264 and AAC in MP4, for most devices.", symbol: "wrench.and.screwdriver.fill",
             spec: OutputSpec(format: .mp4, videoCodec: .h264, audioCodec: .aac, quality: .high)
         ),
         ConversionPreset(
@@ -46,7 +46,7 @@ struct ConversionPreset: Identifiable, Equatable {
             spec: OutputSpec(format: .gif)
         ),
         ConversionPreset(
-            id: "audio", title: "Audio only", subtitle: "MP3 you can play anywhere.", symbol: "waveform",
+            id: "audio", title: "Audio only", subtitle: "MP3 that plays almost everywhere.", symbol: "waveform",
             spec: OutputSpec(format: .mp3, audioCodec: .mp3, audioBitrateKbps: 192)
         )
     ]

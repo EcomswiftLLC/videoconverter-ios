@@ -6,11 +6,11 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Field | Value | Characters |
 |---|---|---|
 | Name | Video Converter MP4 MKV: Fluxa | 30 of 30 |
-| Subtitle | Convert Any Video & Audio | 25 of 30 |
+| Subtitle | Convert Video & Audio | 21 of 30 |
 | Home screen name | Fluxa | short on purpose, long names truncate |
 | Promotional text | see below | 125 of 170 |
 | Keywords | avi,mov,webm,wmv,flv,3gp,mpg,gif,mp3,m4a,wav,flac,ogg,hevc,h264,extract,format,file,change,transcode | 100 of 100 |
-| Description | see below | 3274 of 4000 |
+| Description | see below | 3272 of 4000 |
 | What's New (1.0) | see below | 226 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
@@ -37,7 +37,7 @@ Store copy names no other app or service (checked in code), because Apple reject
 MKV, AVI, WebM, MOV and more to MP4, or audio to MP3, in a few taps. No account, and every file stays on your iPhone or iPad.
 ```
 
-## Description (3274 of 4000)
+## Description (3272 of 4000)
 
 Honest wording: no star or review claims, no competitor names, no "AI", no claim a test cannot prove, and the ad model stated plainly.
 
@@ -50,7 +50,7 @@ PICK A FORMAT, TAP CONVERT
 - When the codecs already fit the new format, Fluxa just re-wraps the file: done in seconds, with no loss in quality
 - Your original file is never changed
 
-PRESETS FOR EVERY DEVICE
+PRESETS FOR COMMON NEEDS
 Universal MP4, iPhone and iPad, Compact MP4, Web (WebM), WMV for older PCs, Old TV and DVD player (MPG), Editing (ProRes MOV), GIF, Audio only, and Fix a video that will not play (re-made as H.264 and AAC in MP4).
 
 FULL CONTROL WHEN YOU WANT IT
@@ -61,7 +61,7 @@ FULL CONTROL WHEN YOU WANT IT
 - iPhone HDR video that is re-encoded to MP4 or MOV comes out in standard colour
 
 EXTRACT AUDIO
-Save the sound of any video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3. Audio files can be converted between these formats too.
+Save the sound of a video as MP3, M4A, WAV, FLAC, OGG, Opus, AIFF or AC3. Audio files can be converted between these formats too.
 
 GIFS AND ANIMATED IMAGES
 Turn a clip into a GIF with an optimised colour palette, or into animated WebP or APNG.
