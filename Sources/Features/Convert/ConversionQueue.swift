@@ -54,8 +54,8 @@ final class ConversionItem: ObservableObject, Identifiable {
     }
 }
 
-/// The list of files being converted, one after another. Conversion happens here; saving and sharing (behind the
-/// rewarded ad) happens in the result screen.
+/// The list of files being converted, one after another. Conversion happens here; saving and sharing happen in the
+/// result screen.
 @MainActor
 final class ConversionQueue: ObservableObject {
     @Published private(set) var items: [ConversionItem] = []

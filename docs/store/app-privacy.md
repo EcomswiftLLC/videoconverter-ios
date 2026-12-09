@@ -25,4 +25,4 @@ Everything else: **No**. In particular: Photos or Videos, Audio Data, Contacts, 
 
 - Answer per Apple's definitions: data a third-party SDK (Google Mobile Ads) collects counts as collected by the app.
 - Privacy Policy URL: https://ecomswiftllc.github.io/fluxa/privacy/
-- If a later version adds analytics, a crash reporter, sign-in or any upload, update this file, `PrivacyInfo.xcprivacy`, the policy page and the ASC answers together before submitting.
+- If analytics, a crash reporter, sign-in or any upload is ever added, update this file, `PrivacyInfo.xcprivacy`, the policy page and the ASC answers together before submitting.

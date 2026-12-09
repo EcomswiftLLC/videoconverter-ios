@@ -41,6 +41,6 @@ PRIVATE BY DESIGN
 Every file is converted on your device with Apple's media frameworks and the open-source FFmpeg libraries. Nothing is uploaded, there is no account, and we run no analytics of our own.
 
 FREE, WITH ADS
-Fluxa is free, with no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. One watched ad covers the whole export, even a batch, and further exports for 2 minutes. If no ad is available, your export goes ahead anyway. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
+Fluxa is free, with no subscription, no in-app purchase and no watermark. Banner ads only: one banner from Google AdMob at the end of the Home screen pays for it. Converting, saving and sharing never show an ad. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
 
 Questions or ideas? Write to support@ecomswiftllc.com.

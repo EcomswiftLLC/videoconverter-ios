@@ -182,7 +182,7 @@ final class BannerAdSlot: NSObject, ObservableObject, BannerViewDelegate {
 /// End-of-content banner with built-in spacing: 24 pt above, 16 pt below and a small "Advertisement" label,
 /// all only while an ad is showing. Takes no space until an ad has loaded. Used on Home only.
 @MainActor
-struct CKInlineBanner: View {
+struct InlineBanner: View {
     @StateObject private var ownSlot = BannerAdSlot()
     private let externalSlot: BannerAdSlot?
 

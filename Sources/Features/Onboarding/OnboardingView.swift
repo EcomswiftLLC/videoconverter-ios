@@ -19,7 +19,7 @@ struct OnboardingView: View {
                     point("film.stack", "Open nearly anything", "MKV, AVI, WebM, MOV, FLV, WMV, MPG and more, plus MP3, FLAC, WAV and other audio.")
                     point("bolt.fill", "Fast and lossless when it can be", "Files that already fit are re-wrapped in seconds, with no quality loss.")
                     point("lock.shield", "Private by design", "Everything is converted on your device. Nothing is uploaded.")
-                    point("heart", "Free, supported by ads", AdDisclosure.export)
+                    point("heart", "Free, supported by a banner ad", "One banner at the end of the Home screen. Saving and sharing never show an ad.")
                 }
             }
             .padding(.horizontal, FX.Space.l)

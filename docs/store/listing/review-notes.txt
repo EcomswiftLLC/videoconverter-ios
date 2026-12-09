@@ -9,7 +9,7 @@ QUICK TEST (no files needed)
 3. On the result screen tap Share, Save to Files or Save to Photos.
 
 ADS
-A banner at the end of the Home screen's scroll. When you save or share, if a rewarded ad is available the app asks "Watch a short ad to export" (Watch ad or Not now). Not now saves nothing. One watched ad covers that export (a batch counts as one) and further exports for 2 minutes. If no ad is available (offline, no fill, ads not allowed), the export just runs. Closing an ad early exports nothing. Converting never needs an ad.
+Banner ads only. The only ad is one banner at the end of the Home screen's scroll (Home screen only; no other screen shows an ad). Saving, sharing and exporting are never gated: Share, Save to Files and Save to Photos run at once, with no ad, prompt or wait before them, whether or not an ad has loaded. Converting never shows an ad.
 
 EVERY SCREEN AND TOOL
 Home: Choose files; Choose from Photos; six "Popular conversions" tiles (each picks the target, then opens Files); three sample clips; "See all" (Formats guide); gear (Settings). Files can also be sent to Fluxa from another app's share or "Open in" menu once past the welcome screen. iPad: drag and drop files onto Home.
@@ -20,7 +20,7 @@ Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear
 On iPad-width screens the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
 
 RATING PROMPT
-Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, not within 60 seconds of an ad, at most once per version and 120 days apart. Apple decides whether it appears.
+Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, at most once per version and 120 days apart. Apple decides whether it appears.
 
 LIMITS
 DRM-protected and password-locked files cannot be converted; the app says so. Subtitles are not copied; only the first audio track is kept. HEVC encoding depends on the device. The standard-colour note for HDR appears only when Apple's encoder does the conversion.

@@ -1,10 +1,5 @@
 import SwiftUI
 
-/// The sentence shown wherever saving or sharing is offered, and in onboarding and Settings.
-enum AdDisclosure {
-    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
-}
-
 enum AppLinks {
     /// The App Store page, opened at "Write a Review".
     static let writeReview = URL(string: "https://apps.apple.com/app/id6836751803?action=write-review")!
@@ -71,12 +66,12 @@ struct SettingsView: View {
                         FXRow(title: "Version", symbol: "info.circle", value: version, showsChevron: false)
                             .accessibilityElement(children: .combine)
                         FXHairline()
-                        Text("Files protected by DRM can't be converted. Fluxa is free and shows ads, including a banner on the Home screen. \(AdDisclosure.export)")
+                        Text("Files protected by DRM can't be converted. Fluxa is free and shows one banner ad, at the end of the Home screen. Saving and sharing never show an ad.")
                             .font(FX.Font.caption)
                             .foregroundStyle(FX.Palette.mist)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, FX.Space.s)
-                            .accessibilityIdentifier("adDisclosure")
+                            .accessibilityIdentifier("adNote")
                     }
                 }
                 .padding(.horizontal, FX.Space.m)

@@ -71,6 +71,18 @@ def main():
     for bad in ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed"]:
         if bad in blob:
             errs.append(f"unprovable claim wording: {bad.strip()}")
+    # Banner ads only: no other ad format may be described anywhere in the store copy.
+    for bad in ["rewarded", "reward", "watch a", "watch an", "watched", "full-screen ad", "interstitial", "video ad", "short ad"]:
+        if bad in blob:
+            errs.append(f"ad wording other than the banner: {bad}")
+    # No price words where Apple forbids them (the description may say the app is free), and no other mobile platform.
+    short = " ".join(t[k] for k in ("name", "subtitle", "keywords", "promo")).lower()
+    for bad in ["free", "price", "sale", "discount", "cheap", "deal", "$"]:
+        if re.search(rf"(?<![a-z]){re.escape(bad)}(?![a-z])", short):
+            errs.append(f"price word in name, subtitle, keywords or promo: {bad}")
+    for bad in ["android", "google play", "windows phone", "blackberry", "harmonyos"]:
+        if bad in blob:
+            errs.append(f"other mobile platform named: {bad}")
     if errs:
         print("STORE COPY CHECK FAILED")
         for e in errs:
@@ -96,7 +108,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before export) | |
+| Price | Free, banner ads only (one AdMob banner on Home) | |
 | Bundle id | com.ecomswift.fluxa | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | {BASE}support/ | |
@@ -133,7 +145,7 @@ Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `
 - The 10 presets (SPEC "Presets"), resolutions 4K/1440/1080/720/480/360, fps, quality level, audio bitrate and sample rate, trim (single file), rotate/flip, removing location and camera details, standard colour for HDR re-encoded by Apple's encoder: all checked against the Convert screen.
 - Remux "re-wraps in seconds, no loss" = the engine chooser's remux path. Batch queue with per-file progress. iPad drag and drop.
 - Not claimed on purpose: Share Extension, subtitle burn-in, AV1 encode (SPEC says v2 or later). Add them only once shipped.
-- Rewarded ad: one watched ad covers the export it pays for and 2 minutes after it ends (`RewardedPolicy.graceInterval`), so a batch export is one ad.
+- Ads: one banner on Home (`InlineBanner` in `HomeView`). Converting, saving and sharing never show an ad.
 
 ## What's New, version 1.0 ({n('whats-new')})
 
@@ -155,7 +167,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner only).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

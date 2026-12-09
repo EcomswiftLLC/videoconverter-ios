@@ -26,7 +26,7 @@ OUT = Path(os.environ.get("FLUXA_SITE_OUT") or SRC_SITE)
 LEGAL = ROOT / "docs" / "legal"
 
 BASE = "https://ecomswiftllc.github.io/fluxa/"
-UPDATED = "2026-11-19"
+UPDATED = "2026-12-09"
 SITE_NAME = "Video Converter MP4 MKV: Fluxa"
 
 
@@ -53,7 +53,7 @@ FORMATS_OUT = {
         ("M4V", "MP4 for Apple TV and Apple's media apps.", "H.264, HEVC, MPEG-4, VP9", "AAC, MP3, AC-3, Apple Lossless"),
         ("3GP", "Tiny files for old phones and MMS.", "H.264, MPEG-4, H.263", "AAC, AMR"),
         ("MKV", "Holds many codecs. Fluxa keeps the first audio track and no subtitles.", "H.264, HEVC, VP9, VP8, MPEG-4, Theora", "AAC, Opus, Vorbis, MP3, FLAC, AC-3, PCM"),
-        ("WebM", "Open web video for browsers and Android.", "VP9, VP8", "Opus, Vorbis"),
+        ("WebM", "Open web video for browsers.", "VP9, VP8", "Opus, Vorbis"),
         ("AVI", "Classic Windows video, old players.", "MPEG-4, H.264, Motion JPEG, WMV 8", "MP3, AAC, AC-3, PCM"),
         ("FLV", "Flash video for legacy sites and tools.", "H.264, Sorenson H.263", "AAC, MP3"),
         ("WMV", "Windows Media for older PCs and Office.", "WMV 8, MPEG-4", "WMA"),
@@ -197,7 +197,7 @@ def footer(root):
 # ----------------------------------------------------------------------------- home
 FAQ = [
     ("Is Fluxa really free?",
-     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. Ads from Google AdMob pay for the app: a banner on the Home screen, and one rewarded video that you choose to watch before you save or share.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase, no paid version and no watermark. Banner ads only: one banner from Google AdMob at the end of the Home screen pays for the app. Converting, saving and sharing never show an ad.</p>"),
     ("Are my videos uploaded anywhere?",
      "<p>No. Fluxa converts every file on your iPhone or iPad. We never receive your videos, your audio or your file names.</p>"),
     ("Why is MKV to MP4 so fast sometimes?",
@@ -206,8 +206,8 @@ FAQ = [
      "<p>It opens MKV, AVI, WebM, WMV, FLV, MOV, MP4, MTS, VOB and many more, and saves 12 video formats, 9 audio formats and 3 animated image formats. The <a href=\"formats/\">formats page</a> has the full list with codecs.</p>"),
     ("Why can't it convert a film I bought?",
      "<p>Films and shows bought or rented from a store, or downloaded from a streaming service, are protected by DRM. Fluxa cannot read protected or encrypted files, and it tells you so instead of failing quietly.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>When you save or share, the app offers one short video that you choose to watch. One watched ad covers that export, even a whole batch, and further exports for 2 minutes. If you choose Not now, nothing is saved and you can try again any time. If no ad is available, for example when you are offline, the export goes ahead anyway. Choosing formats and converting never needs an ad.</p>"),
+    ("Where do ads appear?",
+     "<p>Only as one banner at the end of the Home screen, never over the conversion controls. Choosing formats, converting, saving and sharing never show an ad.</p>"),
     ("Do I need an account?", "<p>No. There is no sign-in and no sign-up.</p>"),
     ("Does it need access to my photo library?",
      "<p>Not to open files. You pick videos with the iOS photo picker, and Fluxa sees only the ones you choose. To save a result, the app asks for add-only permission, which lets it add items and does not let it read your library. Files from the Files app need no permission.</p>"),
@@ -241,7 +241,7 @@ def jsonld_app():
         "featureList": [
             "Convert between 12 video, 9 audio and 3 animated image formats",
             "Lossless re-wrap when the codecs already fit",
-            "Presets for iPhone, Android, web, Windows, DVD players and editing",
+            "Presets for iPhone and iPad, the web, older PCs, TV and DVD players, and editing",
             "Extract audio as MP3, M4A, WAV, FLAC and more",
             "GIF, animated WebP and APNG from a clip",
             "Batch queue",
@@ -393,20 +393,20 @@ def build_index():
     <div class="wrap">
       <h2 id="h-free">Free, and paid for by ads</h2>
       <div class="section-body">
-        <p>Fluxa has no subscription and no in-app purchase. Ads from Google AdMob pay for it, in two places.</p>
+        <p>Fluxa has no subscription and no in-app purchase. Banner ads from Google AdMob pay for it.</p>
         <div class="split">
           <div>
             <h3>Where you see ads</h3>
             <ul>
-              <li>A banner on the Home screen, never over the conversion controls.</li>
-              <li>One short video, which you choose to watch, when you save or share. It covers the whole export, even a batch, and further exports for 2 minutes.</li>
+              <li>One banner at the end of the Home screen, never over the conversion controls.</li>
+              <li>No other screen shows an ad.</li>
             </ul>
           </div>
           <div>
-            <h3>When no ad is available</h3>
+            <h3>Where you never see ads</h3>
             <ul>
-              <li>Your export goes ahead for free.</li>
-              <li>This happens, for example, when you are offline.</li>
+              <li>Choosing formats and converting.</li>
+              <li>Saving and sharing your files.</li>
             </ul>
           </div>
         </div>
@@ -574,8 +574,8 @@ def build_support():
          "<p>File size depends on the codec, the resolution and the quality you choose. Lossless formats such as WAV, FLAC and ProRes are large. Re-wrapping (for example MKV with H.264 to MP4) keeps almost the same size. Choose a lower resolution or quality in Advanced for a smaller file.</p>"),
         ("Why does HEVC not appear on my device?",
          "<p>Saving as HEVC uses the hardware encoder in your device, which some older iPhone and iPad models do not have. Choose H.264, which plays on almost everything.</p>"),
-        ("Why am I asked to watch an ad?",
-         "<p>Fluxa is free, and ads pay for it. When you save or share, the app offers one short video that you choose to watch. One watched ad covers that export, even a whole batch, and further exports for 2 minutes. If you choose Not now, nothing is saved. If no ad is available, for example when you are offline, the export goes ahead without one.</p>"),
+        ("Where do ads appear?",
+         "<p>Fluxa is free, and banner ads pay for it. The only ad is one banner at the end of the Home screen. Converting, saving and sharing never show an ad.</p>"),
         ("My conversion is slow or stops",
          "<p>Re-encoding long or 4K videos takes time and battery, especially on older devices. Keep Fluxa open until the conversion finishes, make sure there is free storage, and try a lower resolution. Re-wrapping is much faster than re-encoding, so pick a format that can hold the original codecs when you can.</p>"),
         ("I saw an ad that seems wrong",
@@ -738,7 +738,7 @@ def main():
     build_legal("privacy-policy.md", "privacy", "Privacy Policy",
                 "How Video Converter MP4 MKV: Fluxa handles information: files are converted on your device and never uploaded, there is no account, and ads come from Google AdMob with your consent where required.")
     build_legal("terms-of-use.md", "terms", "Terms of Use",
-                "The terms for using Video Converter MP4 MKV: Fluxa, a free video and audio converter supported by ads.")
+                "The terms for using Video Converter MP4 MKV: Fluxa, a free video and audio converter supported by banner ads.")
     build_misc()
     print("site built in", OUT)
 

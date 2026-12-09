@@ -40,7 +40,7 @@ struct HomeView: View {
                     popularSection
                     samplesSection
                     formatStrip
-                    CKInlineBanner(slot: bannerSlot)
+                    InlineBanner(slot: bannerSlot)
                 }
                 .padding(.horizontal, FX.Space.m)
                 .padding(.top, FX.Space.s)

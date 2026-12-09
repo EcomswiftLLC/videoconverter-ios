@@ -108,31 +108,17 @@ final class ModelTests: XCTestCase {
         XCTAssertNil(AudioCodec.fromName("cook"))
     }
 
-    // MARK: Rewarded policy (shared rules with the other apps)
-
-    func testRewardedPolicyOffersOnlyWhenAnAdIsReady() {
-        let policy = RewardedPolicy()
-        XCTAssertEqual(policy.decision(adsReady: false, adReady: true, reloadInFlightAfterEarlyClose: false), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: false, reloadInFlightAfterEarlyClose: false), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false), .offerAd)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: false, reloadInFlightAfterEarlyClose: true), .waitForAd)
-    }
-
-    func testOneWatchedAdCoversTheWholeBatch() {
-        var policy = RewardedPolicy()
-        let t0 = Date()
-        policy.didEarnReward(now: t0)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: t0.addingTimeInterval(30)), .exportNow)
-        policy.exportDidEnd(now: t0.addingTimeInterval(40))
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: t0.addingTimeInterval(100)), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: t0.addingTimeInterval(200)), .offerAd)
-    }
+    // MARK: Ads: one banner, nothing before saving or sharing
 
     func testAdUnitIdsAreNeverUnresolvedPlaceholders() {
         XCTAssertNil(AdsConfiguration.normalizedUnitID("$(ADMOB_BANNER_UNIT_ID)"))
         XCTAssertNil(AdsConfiguration.normalizedUnitID(""))
         XCTAssertEqual(AdsConfiguration.normalizedUnitID(" ca-app-pub-1/2 "), "ca-app-pub-1/2")
         XCTAssertNotNil(AdsConfiguration.bannerUnitID)
-        XCTAssertNotNil(AdsConfiguration.rewardedUnitID)
+    }
+
+    func testTheBannerIsTheOnlyAdUnit() {
+        let keys = (Bundle.main.infoDictionary ?? [:]).keys.filter { $0.hasSuffix("AdUnitID") }
+        XCTAssertEqual(keys.sorted(), [AdsConfiguration.bannerKey])
     }
 }

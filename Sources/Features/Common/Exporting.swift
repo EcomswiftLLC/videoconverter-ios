@@ -2,7 +2,7 @@ import SwiftUI
 import Photos
 import UIKit
 
-/// Saving and sharing finished files. Every entry point goes through the rewarded gate first (free when no ad is ready).
+/// Saving and sharing finished files. Each action runs as soon as it is tapped.
 @MainActor
 enum Exporting {
     /// Formats the Photos library accepts.

@@ -7,8 +7,7 @@ private struct PreviewTarget: Identifiable {
     let url: URL
 }
 
-/// Progress while converting, then the finished files with Save and Share. Saving and sharing are paid for by one rewarded ad
-/// (free when no ad is ready); one ad covers every file of the batch.
+/// Progress while converting, then the finished files with Save and Share. Saving and sharing run directly.
 struct ConvertView: View {
     @EnvironmentObject private var queue: ConversionQueue
     @Environment(\.scenePhase) private var scenePhase
@@ -132,19 +131,9 @@ struct ConvertView: View {
                 FXSectionTitle(text: "All files")
             }
             VStack(spacing: FX.Space.s) {
-                // Above the first button, so it is read before anything is tapped.
-                Text(AdDisclosure.export)
-                    .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("adDisclosure")
-
                 Button {
-                    gated {
-                        Exporting.share(urls: urls) { completed in
-                            RewardedGate.shared.exportEnded()
-                            if completed { succeeded() }
-                        }
+                    Exporting.share(urls: urls) { completed in
+                        if completed { succeeded() }
                     }
                 } label: {
                     Label(queue.doneItems.count > 1 ? "Share all" : "Share", systemImage: "square.and.arrow.up")
@@ -154,13 +143,10 @@ struct ConvertView: View {
 
                 HStack(spacing: FX.Space.s) {
                     Button {
-                        gated {
-                            Exporting.saveToFiles(urls: urls) { saved in
-                                RewardedGate.shared.exportEnded()
-                                if saved {
-                                    show("Saved to Files")
-                                    succeeded()
-                                }
+                        Exporting.saveToFiles(urls: urls) { saved in
+                            if saved {
+                                show("Saved to Files")
+                                succeeded()
                             }
                         }
                     } label: {
@@ -171,16 +157,13 @@ struct ConvertView: View {
 
                     if Exporting.canSaveToPhotos(queue.spec.format) {
                         Button {
-                            gated {
-                                Task {
-                                    let result = await Exporting.saveToPhotos(items: photoItems)
-                                    RewardedGate.shared.exportEnded()
-                                    switch result {
-                                    case .success(let n):
-                                        show(n == 1 ? "Saved to Photos" : "Saved \(n) files to Photos")
-                                        if n > 0 { succeeded() }
-                                    case .failure(let error): show(error.localizedDescription)
-                                    }
+                            Task {
+                                let result = await Exporting.saveToPhotos(items: photoItems)
+                                switch result {
+                                case .success(let n):
+                                    show(n == 1 ? "Saved to Photos" : "Saved \(n) files to Photos")
+                                    if n > 0 { succeeded() }
+                                case .failure(let error): show(error.localizedDescription)
                                 }
                             }
                         } label: {
@@ -214,10 +197,6 @@ struct ConvertView: View {
     }
 
     // MARK: Helpers
-
-    private func gated(_ action: @escaping () -> Void) {
-        RewardedGate.shared.requestExport(action)
-    }
 
     /// A save or share finished: Apple's review prompt may follow, under `ReviewPolicy`.
     private func succeeded() {
@@ -352,7 +331,7 @@ private struct ResultCard: View {
         return "\(percent)%"
     }
 
-    /// What the person gets, shown before any save or share (and so before the rewarded ad): format, length and size.
+    /// What the person gets, shown before any save or share: format, length and size.
     private var summaryText: String {
         var parts = [queue.spec.format.displayName]
         if let probe = item.probe {

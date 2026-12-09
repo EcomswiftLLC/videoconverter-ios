@@ -46,7 +46,22 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 180), "the conversion should finish and show the result")
         attach(app, "04-result")
         XCTAssertTrue(app.buttons["shareAll"].exists || app.buttons["saveFiles"].exists, "result actions")
-        XCTAssertTrue(app.staticTexts["adDisclosure"].exists, "the ad sentence is shown whether or not an ad loaded")
+        XCTAssertFalse(app.staticTexts["adDisclosure"].exists, "no ad sentence beside save and share")
+
+        // Sharing opens the share sheet straight away: no ad and no prompt in between.
+        let share = app.buttons["shareAll"]
+        if !share.isHittable { app.swipeUp() }
+        share.tap()
+        let sheetParts = [app.otherElements["ActivityListView"], app.cells["Copy"], app.buttons["Copy"]]
+        let deadline = Date().addingTimeInterval(15)
+        var opened = false
+        while !opened && Date() < deadline {
+            opened = sheetParts.contains { $0.exists }
+            if !opened { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+        }
+        attach(app, "05-share-sheet")
+        XCTAssertTrue(opened, "the share sheet opens directly after tapping Share")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "no prompt before sharing")
     }
 
     func testAudioExtractionFromSample() throws {

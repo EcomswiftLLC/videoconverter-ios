@@ -10,11 +10,11 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Fluxa | short on purpose, long names truncate |
 | Promotional text | see below | 125 of 170 |
 | Keywords | avi,mov,webm,wmv,flv,3gp,mpg,gif,mp3,m4a,wav,flac,ogg,hevc,h264,extract,format,file,change,transcode | 100 of 100 |
-| Description | see below | 3272 of 4000 |
+| Description | see below | 3120 of 4000 |
 | What's New (1.0) | see below | 226 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Utilities | |
-| Price | Free, ads (AdMob banner on Home + opt-in rewarded ad before export) | |
+| Price | Free, banner ads only (one AdMob banner on Home) | |
 | Bundle id | com.ecomswift.fluxa | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | https://ecomswiftllc.github.io/fluxa/support/ | |
@@ -37,7 +37,7 @@ Store copy names no other app or service (checked in code), because Apple reject
 MKV, AVI, WebM, MOV and more to MP4, or audio to MP3, in a few taps. No account, and every file stays on your iPhone or iPad.
 ```
 
-## Description (3272 of 4000)
+## Description (3120 of 4000)
 
 Honest wording: no star or review claims, no competitor names, no "AI", no claim a test cannot prove, and the ad model stated plainly.
 
@@ -85,7 +85,7 @@ PRIVATE BY DESIGN
 Every file is converted on your device with Apple's media frameworks and the open-source FFmpeg libraries. Nothing is uploaded, there is no account, and we run no analytics of our own.
 
 FREE, WITH ADS
-Fluxa is free, with no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. One watched ad covers the whole export, even a batch, and further exports for 2 minutes. If no ad is available, your export goes ahead anyway. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
+Fluxa is free, with no subscription, no in-app purchase and no watermark. Banner ads only: one banner from Google AdMob at the end of the Home screen pays for it. Converting, saving and sharing never show an ad. If you allow tracking when iOS asks, ads may use your advertising identifier. The app works the same either way.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```
@@ -96,7 +96,7 @@ Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `
 - The 10 presets (SPEC "Presets"), resolutions 4K/1440/1080/720/480/360, fps, quality level, audio bitrate and sample rate, trim (single file), rotate/flip, removing location and camera details, standard colour for HDR re-encoded by Apple's encoder: all checked against the Convert screen.
 - Remux "re-wraps in seconds, no loss" = the engine chooser's remux path. Batch queue with per-file progress. iPad drag and drop.
 - Not claimed on purpose: Share Extension, subtitle burn-in, AV1 encode (SPEC says v2 or later). Add them only once shipped.
-- Rewarded ad: one watched ad covers the export it pays for and 2 minutes after it ends (`RewardedPolicy.graceInterval`), so a batch export is one ad.
+- Ads: one banner on Home (`InlineBanner` in `HomeView`). Converting, saving and sharing never show an ad.
 
 ## What's New, version 1.0 (226 of 4000)
 
@@ -104,7 +104,7 @@ Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `
 Welcome to Fluxa. Convert videos between MP4, MOV, MKV, AVI, WebM and more, extract audio as MP3, M4A or WAV, turn clips into GIFs, and convert a whole batch at once. Free, with no account, and everything stays on your device.
 ```
 
-## App Review notes (3303 of 4000)
+## App Review notes (3173 of 4000)
 
 ```
 Fluxa converts video and audio files on the device. No account, no login, no demo credentials. English only.
@@ -118,7 +118,7 @@ QUICK TEST (no files needed)
 3. On the result screen tap Share, Save to Files or Save to Photos.
 
 ADS
-A banner at the end of the Home screen's scroll. When you save or share, if a rewarded ad is available the app asks "Watch a short ad to export" (Watch ad or Not now). Not now saves nothing. One watched ad covers that export (a batch counts as one) and further exports for 2 minutes. If no ad is available (offline, no fill, ads not allowed), the export just runs. Closing an ad early exports nothing. Converting never needs an ad.
+Banner ads only. The only ad is one banner at the end of the Home screen's scroll (Home screen only; no other screen shows an ad). Saving, sharing and exporting are never gated: Share, Save to Files and Save to Photos run at once, with no ad, prompt or wait before them, whether or not an ad has loaded. Converting never shows an ad.
 
 EVERY SCREEN AND TOOL
 Home: Choose files; Choose from Photos; six "Popular conversions" tiles (each picks the target, then opens Files); three sample clips; "See all" (Formats guide); gear (Settings). Files can also be sent to Fluxa from another app's share or "Open in" menu once past the welcome screen. iPad: drag and drop files onto Home.
@@ -129,7 +129,7 @@ Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear
 On iPad-width screens the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
 
 RATING PROMPT
-Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, not within 60 seconds of an ad, at most once per version and 120 days apart. Apple decides whether it appears.
+Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, at most once per version and 120 days apart. Apple decides whether it appears.
 
 LIMITS
 DRM-protected and password-locked files cannot be converted; the app says so. Subtitles are not copied; only the first audio track is kept. HEVC encoding depends on the device. The standard-colour note for HDR appears only when Apple's encoder does the conversion.
@@ -149,7 +149,7 @@ Expected result: 4+.
 
 - In-app controls: Parental Controls No. Age Assurance No.
 - Unrestricted Web Access: No. (The app does not embed a browser. Ads can open a website in Apple's system browser sheet, which is normal for ad SDKs.)
-- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner and rewarded video).
+- User-Generated Content: No. Messaging and Chat: No. Advertising: Yes (Google AdMob, banner only).
 - Content descriptors, all None: Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Violence, Profanity or Crude Humor, Mature or Suggestive Themes, Horror or Fear Themes, Medical or Treatment Information, Alcohol Tobacco or Drug Use or References, Simulated Gambling, Sexual Content or Nudity, Contests, Gambling.
 - Health or Wellness Topics: No.
 - In AdMob set the maximum ad content rating to General (or Parental Guidance) and block sensitive categories, so the ads match the 4+ rating.

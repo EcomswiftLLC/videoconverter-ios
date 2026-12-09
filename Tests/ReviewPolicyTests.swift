@@ -6,18 +6,15 @@ final class ReviewPolicyTests: XCTestCase {
 
     private func snapshot(
         exports: Int = 3, sessions: Int = 3, installedDaysAgo: Double = 1,
-        adSecondsAgo: Double? = nil, lastRequestDaysAgo: Double? = nil, lastVersion: String? = nil,
-        adOnScreen: Bool = false, sheetOnScreen: Bool = false
+        lastRequestDaysAgo: Double? = nil, lastVersion: String? = nil, sheetOnScreen: Bool = false
     ) -> ReviewSnapshot {
         ReviewSnapshot(
             installDate: now.addingTimeInterval(-installedDaysAgo * 86_400),
             sessionCount: sessions,
             successfulExports: exports,
-            lastAdDismissed: adSecondsAgo.map { now.addingTimeInterval(-$0) },
             lastRequestDate: lastRequestDaysAgo.map { now.addingTimeInterval(-$0 * 86_400) },
             lastRequestVersion: lastVersion,
             currentVersion: "1.0",
-            adOnScreen: adOnScreen,
             shareSheetOnScreen: sheetOnScreen
         )
     }
@@ -45,17 +42,7 @@ final class ReviewPolicyTests: XCTestCase {
         XCTAssertEqual(decide(snapshot(sessions: 3, installedDaysAgo: 0.1)), .request)
     }
 
-    func testNotWithinSixtySecondsOfAnAd() {
-        if case .blocked(.adShownRecently(let left)) = decide(snapshot(adSecondsAgo: 20)) {
-            XCTAssertEqual(left, 40, accuracy: 0.01)
-        } else {
-            XCTFail("expected an ad block")
-        }
-        XCTAssertEqual(decide(snapshot(adSecondsAgo: 61)), .request)
-    }
-
-    func testNeverWhileAnAdOrSheetIsOnScreen() {
-        XCTAssertEqual(decide(snapshot(adOnScreen: true)), .blocked(.adOnScreen))
+    func testNeverWhileASheetIsOnScreen() {
         XCTAssertEqual(decide(snapshot(sheetOnScreen: true)), .blocked(.shareSheetOnScreen))
     }
 
@@ -73,21 +60,16 @@ final class ReviewPolicyTests: XCTestCase {
         tracker.recordSessionStart()
         tracker.recordSessionStart()
         tracker.recordExportSuccess()
-        tracker.recordAdDismissed(at: now)
         tracker.recordRequested(version: "1.0", at: now)
-        let s = tracker.snapshot(adOnScreen: false, shareSheetOnScreen: false, version: "1.0")
+        let s = tracker.snapshot(shareSheetOnScreen: false, version: "1.0")
         XCTAssertEqual(s.sessionCount, 2)
         XCTAssertEqual(s.successfulExports, 1)
-        XCTAssertEqual(s.lastAdDismissed, now)
+        XCTAssertEqual(s.lastRequestDate, now)
         XCTAssertEqual(s.lastRequestVersion, "1.0")
     }
 
     func testRateRowOpensTheWriteReviewPage() {
         XCTAssertEqual(AppLinks.writeReview.absoluteString, "https://apps.apple.com/app/id6836751803?action=write-review")
-    }
-
-    func testAdDisclosureSaysAnAdMayShowOnlyWhenAvailable() {
-        XCTAssertEqual(AdDisclosure.export, "Saving or sharing may ask you to watch a short ad first, when one is available.")
     }
 
     func testEveryFormatIsOffered() {
