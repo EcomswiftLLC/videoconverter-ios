@@ -140,6 +140,26 @@ final class ModelTests: XCTestCase {
         XCTAssertTrue(Importing.photosFailureMessage(failed: 1, of: 3)?.hasPrefix("1 of 3 videos") == true)
     }
 
+    /// The setup screen observes only the queue, so the queue has to publish when a file has been read. Without that,
+    /// Convert stays greyed out under "Reading your files…" until the user changes a setting.
+    @MainActor
+    func testQueuePublishesAfterAFileHasBeenRead() async throws {
+        let clip = try XCTUnwrap(SampleClip.all.first)
+        let url = try XCTUnwrap(clip.bundleURL)
+        let queue = ConversionQueue()
+        var publishedAfterReading = false
+        let subscription = queue.objectWillChange.sink {
+            // objectWillChange fires before the change, so look on the next turn of the main loop, as SwiftUI does.
+            DispatchQueue.main.async { if !queue.anyProbing { publishedAfterReading = true } }
+        }
+        defer { subscription.cancel() }
+        queue.addLocal(url: url, displayName: url.lastPathComponent)
+        let deadline = Date().addingTimeInterval(60)
+        while !publishedAfterReading && Date() < deadline { try await Task.sleep(nanoseconds: 100_000_000) }
+        XCTAssertTrue(publishedAfterReading, "the queue never published after the file was read")
+        XCTAssertEqual(queue.convertibleItems.count, 1, "the file can be converted with the default settings")
+    }
+
     func testBundledSamplesExistInTheirFormats() {
         XCTAssertEqual(SampleClip.all.map(\.ext), ["mp4", "mkv", "avi"])
         for clip in SampleClip.all {

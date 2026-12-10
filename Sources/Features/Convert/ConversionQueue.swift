@@ -121,6 +121,9 @@ final class ConversionQueue: ObservableObject {
             guard let self, let item else { return }
             do {
                 let probe = try await self.service.probe(url: item.sourceURL)
+                // The setup screen observes the queue, not each item: without this the summary and the Convert button
+                // keep saying the file is still being read until some other setting changes.
+                self.objectWillChange.send()
                 item.probe = probe
                 item.state = .ready
                 self.refreshPlan(for: item)
@@ -128,8 +131,10 @@ final class ConversionQueue: ObservableObject {
                     item.thumbnail = await Thumbnailer.thumbnail(for: item.sourceURL, probe: probe)
                 }
             } catch let error as ConversionError {
+                self.objectWillChange.send()
                 item.state = .failed(error)
             } catch {
+                self.objectWillChange.send()
                 let mapped = ConversionError.unreadable(error.localizedDescription)
                 item.state = .failed(mapped)
             }
