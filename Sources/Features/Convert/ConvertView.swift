@@ -144,19 +144,6 @@ struct ConvertView: View {
 
                 // One above the other: side by side, "Save to Photos" wraps on iPhone.
                 VStack(spacing: FX.Space.s) {
-                    Button {
-                        Exporting.saveToFiles(urls: urls) { saved in
-                            if saved {
-                                show("Saved to Files")
-                                succeeded()
-                            }
-                        }
-                    } label: {
-                        Label("Save to Files", systemImage: "folder")
-                    }
-                    .buttonStyle(.apSecondaryWide)
-                    .accessibilityIdentifier("saveFiles")
-
                     if Exporting.canSaveToPhotos(queue.spec.format) {
                         Button {
                             Task {
@@ -174,6 +161,19 @@ struct ConvertView: View {
                         .buttonStyle(.apSecondaryWide)
                         .accessibilityIdentifier("savePhotos")
                     }
+
+                    Button {
+                        Exporting.saveToFiles(urls: urls) { saved in
+                            if saved {
+                                show("Saved to Files")
+                                succeeded()
+                            }
+                        }
+                    } label: {
+                        Label("Save to Files", systemImage: "folder")
+                    }
+                    .buttonStyle(.apSecondaryWide)
+                    .accessibilityIdentifier("saveFiles")
                 }
             }
         }

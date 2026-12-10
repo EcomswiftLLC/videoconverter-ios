@@ -104,7 +104,7 @@ Facts behind the wording, written 2026-11-19 from `VideoApps-Spec/SPEC.md` and `
 Welcome to Fluxa. Convert videos between MP4, MOV, MKV, AVI, WebM and more, extract audio as MP3, M4A or WAV, turn clips into GIFs, and convert a whole batch at once. Free, with no account, and everything stays on your device.
 ```
 
-## App Review notes (3361 of 4000)
+## App Review notes (3384 of 4000)
 
 ```
 Fluxa converts video and audio files on the device. No account, no login, no demo credentials. English only.
@@ -126,7 +126,7 @@ Convert screen: several files make a queue, the x removes one. "Formats guide" l
 Progress screen: Cancel per file, Cancel all.
 Result screen: Preview (MP4, MOV, M4V, 3GP, M4A, WAV, AIFF, CAF, MP3), Share, Save to Files, Save to Photos (MP4, MOV, M4V, 3GP, GIF only), Convert to another format, Done.
 Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear temporary files, Support, Supported formats, Email us, Report an ad, Rate Fluxa (opens the App Store review page), licences, version.
-On iPad-width screens the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
+When the window is at least 900 points wide, the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
 
 RATING PROMPT
 Apple's standard prompt only (StoreKit), never from a button. After a successful save or share, from the 3rd one, once installed 2 days or opened 3 times, at most once per version and 120 days apart. Apple decides whether it appears.

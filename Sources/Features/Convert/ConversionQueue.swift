@@ -168,6 +168,9 @@ final class ConversionQueue: ObservableObject {
 
     private func refreshPlan(for item: ConversionItem) {
         guard let probe = item.probe else { return }
+        // The setup screen observes the queue, not each file: say so, or the Convert button and the size estimate keep
+        // showing the result for the previous format.
+        objectWillChange.send()
         do {
             item.plan = try service.plan(probe: probe, spec: spec.fitted(to: probe))
             item.planError = nil
@@ -267,6 +270,7 @@ final class ConversionQueue: ObservableObject {
 
     func cancel(_ item: ConversionItem) {
         if item.state == .running || item.state == .waiting {
+            objectWillChange.send()
             item.cancelRun?()
             if item.state == .waiting { item.state = .cancelled }
         }

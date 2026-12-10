@@ -82,7 +82,7 @@ struct HomeView: View {
                 if added { openSetupIfNeeded() } else { errorMessage = "A dropped item couldn't be opened. Try adding it with Choose files." }
             }
         }
-        .sheet(isPresented: $settingsShown) { SettingsView() }
+        .sheet(isPresented: $settingsShown) { SettingsView(onClearFiles: { queue.removeAll() }) }
         .alert("Can't add that", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(errorMessage ?? "") }

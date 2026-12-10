@@ -1,4 +1,5 @@
 import XCTest
+import AVFoundation
 @testable import Fluxa
 
 final class ModelTests: XCTestCase {
@@ -158,6 +159,32 @@ final class ModelTests: XCTestCase {
         while !publishedAfterReading && Date() < deadline { try await Task.sleep(nanoseconds: 100_000_000) }
         XCTAssertTrue(publishedAfterReading, "the queue never published after the file was read")
         XCTAssertEqual(queue.convertibleItems.count, 1, "the file can be converted with the default settings")
+    }
+
+    /// Switching the format must reach the setup screen: for a sound-only file the Convert button depends on it.
+    @MainActor
+    func testQueuePublishesWhenANewFormatChangesWhatCanBeConverted() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("tone-\(UUID().uuidString).wav")
+        defer { try? FileManager.default.removeItem(at: url) }
+        do {
+            let format = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1))
+            let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 44_100))
+            buffer.frameLength = 44_100
+            try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+        }
+        let queue = ConversionQueue()
+        queue.addLocal(url: url, displayName: url.lastPathComponent)
+        let deadline = Date().addingTimeInterval(60)
+        while queue.anyProbing && Date() < deadline { try await Task.sleep(nanoseconds: 100_000_000) }
+        XCTAssertEqual(queue.convertibleItems.count, 0, "a sound file cannot become a video")
+
+        queue.spec.format = .m4a
+        var published = false
+        let subscription = queue.objectWillChange.sink { published = true }
+        defer { subscription.cancel() }
+        queue.refreshPlans()
+        XCTAssertTrue(published, "the queue did not publish when the plans changed")
+        XCTAssertEqual(queue.convertibleItems.count, 1)
     }
 
     func testBundledSamplesExistInTheirFormats() {

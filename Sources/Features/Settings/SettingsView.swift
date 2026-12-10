@@ -23,6 +23,8 @@ enum ReportAd {
 }
 
 struct SettingsView: View {
+    /// Empties the list of chosen files, which would otherwise point at copies that clearing has just deleted.
+    var onClearFiles: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var showReportAdAddress = false
@@ -55,6 +57,7 @@ struct SettingsView: View {
 
                     section("Storage") {
                         row(cleared ? "Temporary files cleared" : "Clear temporary files", symbol: "trash") {
+                            onClearFiles()
                             Workspace.clearAll()
                             cleared = true
                         }

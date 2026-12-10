@@ -51,7 +51,7 @@ FORMATS_OUT = {
         ("MP4", "Plays almost everywhere. The safe choice.", "H.264, HEVC, MPEG-4, VP9", "AAC, MP3, AC-3, Apple Lossless"),
         ("MOV", "Apple's format. Best for editing on a Mac.", "H.264, HEVC, ProRes 422, Motion JPEG, MPEG-4", "AAC, Apple Lossless, PCM, MP3"),
         ("M4V", "MP4 for Apple TV and Apple's media apps.", "H.264, HEVC, MPEG-4, VP9", "AAC, MP3, AC-3, Apple Lossless"),
-        ("3GP", "Tiny files for old phones and MMS.", "H.264, MPEG-4, H.263", "AAC, AMR"),
+        ("3GP", "Tiny files for old phones and MMS.", "H.264, MPEG-4", "AAC"),
         ("MKV", "Holds many codecs. Fluxa keeps the first audio track and no subtitles.", "H.264, HEVC, VP9, VP8, MPEG-4, Theora", "AAC, Opus, Vorbis, MP3, FLAC, AC-3, PCM"),
         ("WebM", "Open web video for browsers.", "VP9, VP8", "Opus, Vorbis"),
         ("AVI", "Classic Windows video, old players.", "MPEG-4, H.264, Motion JPEG, WMV 8", "MP3, AAC, AC-3, PCM"),
@@ -354,7 +354,7 @@ def build_index():
         <ul class="presets">
 {presets}
         </ul>
-        <p>Want more control? Advanced settings cover the video and audio codec, resolution from 4K down to 360p, frame rate, quality level, audio bitrate and sample rate, trim, rotate and flip, and removing location and camera details.</p>
+        <p>Want more control? You can choose the video and audio codec, the resolution from 4K down to 360p, the quality level, and the sample rate for audio files. Under Advanced you can set the frame rate and audio bitrate, trim, rotate or flip, and remove location and camera details.</p>
       </div>
     </div>
   </section>
@@ -638,7 +638,7 @@ def build_support():
         ("A file will not open or convert",
          "<p>Fluxa shows the reason. The most common ones:</p><ul><li><strong>Protected file:</strong> films and shows bought or rented from a store, or downloaded from a streaming service, use DRM. These cannot be converted.</li><li><strong>Encrypted file:</strong> password-protected files cannot be read.</li><li><strong>Damaged or incomplete file:</strong> try copying it to your device again.</li><li><strong>Rare codec:</strong> some very old or unusual codecs are not supported. Tell us the format and we will look at it.</li></ul>"),
         ("Why is my converted file larger or smaller than the original?",
-         "<p>File size depends on the codec, the resolution and the quality you choose. Lossless formats such as WAV, FLAC and ProRes are large. Re-wrapping (for example MKV with H.264 to MP4) keeps almost the same size. Choose a lower resolution or quality in Advanced for a smaller file.</p>"),
+         "<p>File size depends on the codec, the resolution and the quality you choose. Lossless formats such as WAV, FLAC and ProRes are large. Re-wrapping (for example MKV with H.264 to MP4) keeps almost the same size. Choose a lower resolution or quality for a smaller file.</p>"),
         ("HEVC does not work on my device",
          "<p>Saving as HEVC uses the hardware encoder in your device, which some older iPad models do not have. Fluxa offers HEVC on every device, so if an HEVC conversion fails on yours, choose H.264 instead, which plays on almost everything.</p>"),
         ("Where do ads appear?",

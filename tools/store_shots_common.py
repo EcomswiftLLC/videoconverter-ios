@@ -36,7 +36,7 @@ SLIDES = [
     ("gif-maker", ["Turn clips", "into GIFs."], "Palette-optimised GIF, WebP and APNG."),
     ("queue", ["Batch convert", "in one go."], "Progress for every file in the queue."),
     ("presets", ["Fast presets,", "one tap."], "iPhone, iPad, web, TV, DVD and editing."),
-    ("advanced", ["Full control", "when you want it."], "Codec, resolution, frame rate and trim."),
+    ("advanced", ["Full control", "when you want it."], "Codec, resolution, frame rate and more."),
     ("result", ["Save or share,", "no watermark."], "Save to Photos or Files, or share it."),
     ("formats-guide", ["Know which", "format to pick."], "A plain guide to what each one is for."),
     ("home-filled", ["Honest and private:", "on-device."], "No account and no uploads."),
