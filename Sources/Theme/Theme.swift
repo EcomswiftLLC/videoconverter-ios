@@ -106,6 +106,13 @@ extension View {
         background(FX.Palette.lens.ignoresSafeArea())
     }
 
+    /// For screens with a title bar over scrolling content: a solid bar on every iOS version, so nothing that scrolls
+    /// under it shows through the title.
+    func apSolidNavigationBar() -> some View {
+        toolbarBackground(FX.Palette.lens, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
+
     /// Editorial headline treatment.
     func apDisplay(_ size: CGFloat = 38) -> some View {
         font(FX.Font.display(size)).tracking(-0.6).foregroundStyle(FX.Palette.paper)

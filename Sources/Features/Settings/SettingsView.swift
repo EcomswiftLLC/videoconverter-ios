@@ -204,6 +204,7 @@ struct LicensesView: View {
         }
         .apScreen()
         .navigationTitle("Licences")
+        .apSolidNavigationBar()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

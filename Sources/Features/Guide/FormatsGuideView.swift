@@ -72,6 +72,7 @@ struct FormatsGuideView: View {
         }
         .apScreen()
         .navigationTitle("Formats")
+        .apSolidNavigationBar()
         .navigationBarTitleDisplayMode(.inline)
     }
 

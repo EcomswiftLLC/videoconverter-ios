@@ -246,6 +246,7 @@ struct SetupView: View {
         }
         .apScreen()
         .navigationTitle("Convert")
+        .apSolidNavigationBar()
         .navigationBarTitleDisplayMode(.inline)
         .onChangeCompat(of: queue.spec) { _, _ in queue.refreshPlans() }
         .onChangeCompat(of: queue.items.count) { _, count in

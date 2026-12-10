@@ -45,6 +45,7 @@ struct ConvertView: View {
         .apScreen()
         .navigationBarBackButtonHidden(queue.isRunning)
         .navigationTitle(queue.hasFinished ? "Done" : "Converting")
+        .apSolidNavigationBar()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if queue.isRunning {
@@ -141,7 +142,8 @@ struct ConvertView: View {
                 .buttonStyle(.apPrimaryWide)
                 .accessibilityIdentifier("shareAll")
 
-                HStack(spacing: FX.Space.s) {
+                // One above the other: side by side, "Save to Photos" wraps on iPhone.
+                VStack(spacing: FX.Space.s) {
                     Button {
                         Exporting.saveToFiles(urls: urls) { saved in
                             if saved {
