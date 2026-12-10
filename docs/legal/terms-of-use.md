@@ -47,7 +47,7 @@ The app uses Google AdMob and Google's User Messaging Platform, and it relies on
 
 ## 8. Open-source software
 
-Fluxa includes the FFmpeg libraries, licensed under the GNU Lesser General Public License version 2.1 or later, and other open-source components under their own licences. Those licences apply to those components and come first where they conflict with these terms. Nothing in these terms restricts your rights under them, including your right to replace the FFmpeg libraries with a modified version and to reverse engineer the app for debugging such modifications. The notices and the source offer are at https://ecomswiftllc.github.io/fluxa/licenses/ and in the app under Settings, Open-source licences.
+Fluxa includes the FFmpeg libraries, licensed under the GNU Lesser General Public License version 2.1 or later, and other open-source components under their own licences. Those licences apply to those components and come first where they conflict with these terms. Nothing in these terms restricts your rights under them, including your right to replace the FFmpeg libraries with a modified version and to reverse engineer the app for debugging such modifications. The notices and the source offer are at https://ecomswiftllc.github.io/fluxa/licenses/ and the app lists the components, with a link to that page, under Settings, Open-source licences.
 
 ## 9. Availability and changes
 
