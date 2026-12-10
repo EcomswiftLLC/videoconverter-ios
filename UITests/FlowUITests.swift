@@ -28,7 +28,7 @@ final class FlowUITests: XCTestCase {
         attach(app, "01-welcome")
         start.tap()
 
-        let sample = app.buttons["sample-waterfall"]
+        let sample = app.buttons["sample-sweep"]
         XCTAssertTrue(sample.waitForExistence(timeout: 20), "home screen with sample clips")
         attach(app, "02-home")
         sample.tap()
@@ -66,7 +66,7 @@ final class FlowUITests: XCTestCase {
 
     func testAudioExtractionFromSample() throws {
         let app = launch(onboarded: true)
-        let sample = app.buttons["sample-waterfall"]
+        let sample = app.buttons["sample-sweep"]
         XCTAssertTrue(sample.waitForExistence(timeout: 20))
         sample.tap()
         let audioChip = app.buttons["Audio"]
@@ -81,5 +81,15 @@ final class FlowUITests: XCTestCase {
         convert.tap()
         XCTAssertTrue(app.buttons["done"].waitForExistence(timeout: 180))
         attach(app, "audio-result")
+    }
+
+    /// Report an ad (Guideline 2.5.18) is a row in Settings.
+    func testSettingsHasReportAnAdRow() throws {
+        let app = launch(onboarded: true)
+        let settings = app.buttons["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 20), "the Settings button on Home")
+        settings.tap()
+        XCTAssertTrue(app.buttons["reportAdRow"].waitForExistence(timeout: 10), "Settings has a Report an ad row")
+        attach(app, "settings")
     }
 }

@@ -72,14 +72,15 @@ struct HomeView: View {
             let chosen = items
             photoItems = []
             Task {
-                await Importing.load(chosen, into: queue)
+                let failed = await Importing.load(chosen, into: queue)
                 openSetupIfNeeded()
+                if let message = Importing.photosFailureMessage(failed: failed, of: chosen.count) { errorMessage = message }
             }
         }
         .onDrop(of: [UTType.item], isTargeted: $dropTargeted) { providers in
-            let ok = Importing.handleDrop(providers: providers, into: queue)
-            if ok { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { openSetupIfNeeded() } }
-            return ok
+            Importing.handleDrop(providers: providers, into: queue) { added in
+                if added { openSetupIfNeeded() } else { errorMessage = "A dropped item couldn't be opened. Try adding it with Choose files." }
+            }
         }
         .sheet(isPresented: $settingsShown) { SettingsView() }
         .alert("Can't add that", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {

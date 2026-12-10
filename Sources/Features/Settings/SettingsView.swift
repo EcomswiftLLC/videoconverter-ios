@@ -1,12 +1,31 @@
 import SwiftUI
+import UIKit
 
 enum AppLinks {
     /// The App Store page, opened at "Write a Review".
     static let writeReview = URL(string: "https://apps.apple.com/app/id6836751803?action=write-review")!
 }
 
+/// "Report an ad" in Settings: an email to support with the app name in the subject. When no mail app can take the
+/// link, Settings shows the address with a Copy button instead, so the row always does something.
+enum ReportAd {
+    static let address = "support@ecomswiftllc.com"
+    static let subject = "Report an ad (Fluxa)"
+    static let body = "What did the ad show, and roughly when did you see it? A screenshot helps if you have one.\n\n"
+
+    static var mailURL: URL {
+        var c = URLComponents()
+        c.scheme = "mailto"
+        c.path = address
+        c.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        return c.url!
+    }
+}
+
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var showReportAdAddress = false
     @ObservedObject private var ads = AdsManager.shared
     @State private var cleared = false
 
@@ -48,6 +67,9 @@ struct SettingsView: View {
                         FXHairline()
                         link("Email us", symbol: "envelope", url: mailURL)
                         FXHairline()
+                        row("Report an ad", symbol: "exclamationmark.bubble") { reportAd() }
+                            .accessibilityIdentifier("reportAdRow")
+                        FXHairline()
                         link("Rate Fluxa", symbol: "star", url: AppLinks.writeReview)
                     }
 
@@ -85,8 +107,20 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }.foregroundStyle(FX.Palette.glow)
                 }
             }
+            .alert("Report an ad", isPresented: $showReportAdAddress) {
+                Button("Copy address") { UIPasteboard.general.string = ReportAd.address }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Mail isn't set up on this device. Email \(ReportAd.address) and tell us what the ad showed.")
+            }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func reportAd() {
+        openURL(ReportAd.mailURL) { accepted in
+            if !accepted { showReportAdAddress = true }
+        }
     }
 
     private var version: String {
@@ -138,6 +172,9 @@ struct LicensesView: View {
                 Text("Fluxa uses the FFmpeg libraries to read and write formats that Apple's frameworks don't cover. FFmpeg is licensed under the GNU Lesser General Public License (LGPL) version 2.1 or later. Fluxa links the libraries dynamically, so you may replace them with your own build of the same version.")
                     .font(FX.Font.body).foregroundStyle(FX.Palette.paper)
                     .fixedSize(horizontal: false, vertical: true)
+                Text("How Fluxa encodes: when Apple's frameworks can do the whole conversion, Fluxa uses AVFoundation, which encodes H.264 and HEVC video with the device's hardware encoder and AAC, Apple Lossless or PCM sound with Apple's encoders. Every other conversion runs through FFmpeg. There, H.264 and HEVC still use Apple's hardware encoder (VideoToolbox, through FFmpeg), while ProRes, AAC and the other formats are encoded by FFmpeg's own encoders or by the libraries below, such as LAME for MP3.")
+                    .font(FX.Font.callout).foregroundStyle(FX.Palette.mist)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Fluxa's FFmpeg build contains no GPL code and no x264, x265 or fdk-aac. The exact source and build scripts are public at github.com/EcomswiftLLC/ffmpeg-ios-lgpl, and the upstream source is at ffmpeg.org. For a copy of the source on request, write to support@ecomswiftllc.com; this offer is valid for three years from the date of this version.")
                     .font(FX.Font.callout).foregroundStyle(FX.Palette.mist)
                     .fixedSize(horizontal: false, vertical: true)
@@ -154,6 +191,9 @@ struct LicensesView: View {
                         FXHairline()
                     }
                 }
+                Text("The three sample clips on the Home screen were made by Ecom Swift LLC with FFmpeg's built-in generators. They contain no third-party footage, music or artwork.")
+                    .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Fluxa is not endorsed by the FFmpeg project.")
                     .font(FX.Font.caption).foregroundStyle(FX.Palette.mist)
                     .fixedSize(horizontal: false, vertical: true)

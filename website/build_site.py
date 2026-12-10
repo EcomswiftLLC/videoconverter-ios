@@ -546,10 +546,12 @@ def build_licenses():
         </div>
         <p>BSD licensed components are copyright their respective authors and are used under their licences, which allow redistribution in binary form with this notice. The full notices are also in the app, in Settings under Open-source licences.</p>
         <h2>Codecs and patents</h2>
-        <p>H.264, HEVC and ProRes video are encoded with Apple's VideoToolbox, and AAC with Apple's audio frameworks, which are part of iOS. Some codecs may be covered by patents in some countries.</p>
+        <p>When Apple's frameworks can do the whole conversion, Fluxa uses AVFoundation, which is part of iOS: H.264 and HEVC video are encoded by the device's hardware encoder, and AAC, Apple Lossless and PCM sound by Apple's audio encoders. Every other conversion runs through FFmpeg. There, H.264 and HEVC still use Apple's hardware encoder (VideoToolbox, through FFmpeg's h264_videotoolbox and hevc_videotoolbox), while ProRes, AAC, MPEG-4, VP8, VP9, Theora, FLAC and the other formats are encoded by FFmpeg's own encoders or by the libraries listed above (for example LAME for MP3, libopus for Opus, libvorbis for Vorbis). Some codecs may be covered by patents in some countries.</p>
+        <h2>Sample clips</h2>
+        <p>The three sample clips in the app (Colour sweep, Fractal zoom and Soft rings) were made by Ecom Swift LLC with FFmpeg's built-in generators. They contain no third-party footage, music or artwork.</p>
         <h2>Trademarks</h2>
         <p>FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Fluxa and Ecom Swift LLC are not affiliated with or endorsed by the FFmpeg project.</p>
-        <p class="small">Last updated: November 19, 2026.</p>
+        <p class="small">Last updated: December 9, 2026.</p>
       </article>
     </div>
   </div>
@@ -579,7 +581,7 @@ def build_support():
         ("My conversion is slow or stops",
          "<p>Re-encoding long or 4K videos takes time and battery, especially on older devices. Keep Fluxa open until the conversion finishes, make sure there is free storage, and try a lower resolution. Re-wrapping is much faster than re-encoding, so pick a format that can hold the original codecs when you can.</p>"),
         ("I saw an ad that seems wrong",
-         "<p>Write to us at the address above. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
+         "<p>In the app, open Settings and tap Report an ad. It starts an email to us with the subject filled in; if your device has no mail app set up, it shows our address with a button to copy it. You can also write to the address above. Tell us roughly when you saw the ad and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
         ("I want to change my ad or tracking choice",
          "<p>Open Settings in the app and look for the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking.</p>"),
         ("Where can I get the FFmpeg source code?",

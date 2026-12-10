@@ -121,4 +121,29 @@ final class ModelTests: XCTestCase {
         let keys = (Bundle.main.infoDictionary ?? [:]).keys.filter { $0.hasSuffix("AdUnitID") }
         XCTAssertEqual(keys.sorted(), [AdsConfiguration.bannerKey])
     }
+
+    // MARK: Report an ad, Photos loading
+
+    func testReportAdMailGoesToSupportWithSubject() {
+        let url = ReportAd.mailURL
+        XCTAssertEqual(url.scheme, "mailto")
+        let parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        XCTAssertEqual(parts?.path, "support@ecomswiftllc.com")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "subject" }?.value, "Report an ad (Fluxa)")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "body" }?.value?.isEmpty, false)
+    }
+
+    func testPhotosFailureIsExplained() {
+        XCTAssertNil(Importing.photosFailureMessage(failed: 0, of: 3))
+        XCTAssertTrue(Importing.photosFailureMessage(failed: 1, of: 1)?.contains("iCloud") == true)
+        XCTAssertTrue(Importing.photosFailureMessage(failed: 2, of: 2)?.contains("videos couldn't be loaded") == true)
+        XCTAssertTrue(Importing.photosFailureMessage(failed: 1, of: 3)?.hasPrefix("1 of 3 videos") == true)
+    }
+
+    func testBundledSamplesExistInTheirFormats() {
+        XCTAssertEqual(SampleClip.all.map(\.ext), ["mp4", "mkv", "avi"])
+        for clip in SampleClip.all {
+            XCTAssertNotNil(clip.bundleURL, "\(clip.fileName).\(clip.ext) is not in the app bundle")
+        }
+    }
 }

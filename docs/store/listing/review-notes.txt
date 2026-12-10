@@ -4,19 +4,19 @@ FIRST RUN
 Welcome screen, then "Get started". Only after that: Google's consent form where the law requires it, then, if ads are allowed, the iOS tracking prompt. Everything works whatever you answer.
 
 QUICK TEST (no files needed)
-1. Home, "No file at hand?": tap Waterfall (MP4), Beach waves (MKV) or Night smoke (AVI).
+1. Home, "No file at hand?": tap Colour sweep (MP4), Fractal zoom (MKV) or Soft rings (AVI).
 2. Choose a format tile, then "Convert to ...".
 3. On the result screen tap Share, Save to Files or Save to Photos.
 
 ADS
-Banner ads only. The only ad is one banner at the end of the Home screen's scroll (Home screen only; no other screen shows an ad). Saving, sharing and exporting are never gated: Share, Save to Files and Save to Photos run at once, with no ad, prompt or wait before them, whether or not an ad has loaded. Converting never shows an ad.
+Banner ads only. The only ad is one banner at the end of the Home screen's scroll (Home screen only; no other screen shows an ad). Saving, sharing and exporting are never gated: Share, Save to Files and Save to Photos run at once, with no ad, prompt or wait before them, whether or not an ad has loaded. Converting never shows an ad. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 EVERY SCREEN AND TOOL
 Home: Choose files; Choose from Photos; six "Popular conversions" tiles (each picks the target, then opens Files); three sample clips; "See all" (Formats guide); gear (Settings). Files can also be sent to Fluxa from another app's share or "Open in" menu once past the welcome screen. iPad: drag and drop files onto Home.
 Convert screen: several files make a queue, the x removes one. "Formats guide" link. Convert to: Video, Audio or Animated image tiles. Ten quick presets (scroll sideways). Video: size, quality, video and audio codec menus. Audio: codec, bitrate, sample rate. Animation: width, frame rate, loop; GIF also colours and dither. "Advanced" (tap to open): for video frame rate, audio bitrate, rotate, flip, remove sound; for all, remove location and camera details; Trim appears only with a single file longer than 1 second.
 Progress screen: Cancel per file, Cancel all.
 Result screen: Preview (MP4, MOV, M4V, 3GP, M4A, WAV, AIFF, CAF, MP3), Share, Save to Files, Save to Photos (MP4, MOV, M4V, 3GP, GIF only), Convert to another format, Done.
-Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear temporary files, Support, Supported formats, Email us, Rate Fluxa (opens the App Store review page), licences, version.
+Settings: Ad privacy choices (only where required), Privacy policy, Terms, Clear temporary files, Support, Supported formats, Email us, Report an ad, Rate Fluxa (opens the App Store review page), licences, version.
 On iPad-width screens the Convert screen has two columns. No keyboard shortcuts or other hidden gestures.
 
 RATING PROMPT
