@@ -25,9 +25,9 @@ You choose which files to convert. Fluxa opens videos through the iOS photo pick
 
 All conversion happens on your device: reading the file, changing the container and codecs, extracting audio, making GIFs and animated images, trimming, resizing and the batch queue. Fluxa uses Apple's media frameworks and the FFmpeg libraries, both running inside the app on your device. Your videos, audio and file names are not sent to Ecom Swift LLC, to Google or to any server, and they are not used to train any model.
 
-Converted files are written to the app's own storage on your device until you save or share them. Fluxa never overwrites or deletes your original file. When you save or share a result, Fluxa hands the file to your photo library, the Files app or the iOS share sheet. Where it goes after that is your choice, and we do not receive it.
+Converted files, and the copies Fluxa makes of videos you pick from Photos or drag in, are kept in the app's own temporary storage on your device. A converted file is deleted when you remove its file from the list, tap Done on the results screen, or go back from the results to change the settings; the copies and anything left over are deleted the next time the app starts, or straight away with "Clear temporary files" in Settings. iOS may also clear this temporary storage by itself when the device needs space. Fluxa never overwrites or deletes your original file. When you save or share a result, Fluxa hands the file to your photo library, the Files app or the iOS share sheet. Where it goes after that is your choice, and we do not receive it.
 
-A small setting that remembers you have seen the welcome screen is stored only on your device.
+Your conversion settings are not saved. What Fluxa stores on your device, and only there, is a setting that remembers you have seen the welcome screen, and a few counters (when the app was installed, how often it was opened, how many saves or shares succeeded, and when and for which version Apple's rating prompt was last requested) that decide when the rating prompt may be requested. Google's consent software also keeps your consent choice on your device.
 
 ## 3. Information we receive
 
@@ -35,7 +35,7 @@ A small setting that remembers you have seen the welcome screen is stored only o
 
 **From you, if you write to us:** if you email support@ecomswiftllc.com, we receive your email address and whatever you choose to write. We use it only to answer you and to keep a record of the request. We keep support emails as long as needed to help you and to meet our legal duties, and then delete them. Please do not send us video files unless we ask for one to look into a problem.
 
-**From the website:** the Fluxa website (ecomswiftllc.github.io/fluxa/) is a set of static pages. It uses no cookies of its own, no analytics scripts, no advertising scripts and no third-party fonts. Our web host (GitHub Pages) may keep standard server logs, such as IP address and pages requested, for security and operation.
+**From the website:** the Fluxa website (ecomswiftllc.github.io/fluxa/) is a set of static pages. It uses no cookies of its own, no analytics scripts, no advertising scripts and no externally hosted fonts (its typefaces are served from the same site). Our web host (GitHub Pages) may keep standard server logs, such as IP address and pages requested, for security and operation.
 
 ## 4. Advertising (Google AdMob)
 
@@ -54,7 +54,7 @@ Some US state privacy laws treat advertising of this kind as "sharing" or "targe
 
 ## 5. Your choices about ads and tracking
 
-- **Consent form (EEA, UK and other regions where required).** When you first open the app, a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices. You can open it again later in Settings, in the Ad privacy choices row, where one is required.
+- **Consent form (EEA, UK and other regions where required).** After the welcome screen, when the Home screen first appears, a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices. You can open it again later in Settings, in the Ad privacy choices row, where one is required.
 - **Tracking prompt.** After the consent step, iOS may ask whether Fluxa may track you across apps and websites owned by other companies (App Tracking Transparency). If you tap "Ask App Not to Track", the advertising identifier is not shared and the ads you see are less personalised. The app works the same either way.
 - **iOS settings.** You can change the tracking choice at any time in Settings > Privacy & Security > Tracking, and reset your advertising identifier in the same area.
 - **Ads cannot be switched off inside the app**, because ads are how Fluxa is paid for. If you decline a consent form that applies in your region, ads may not load for you. In that case no banner appears. Everything else works the same.
@@ -62,8 +62,8 @@ Some US state privacy laws treat advertising of this kind as "sharing" or "targe
 
 ## 6. Deleting your data
 
-- Fluxa has no account. Deleting the app removes everything the app stores, including converted files you have not saved.
-- Inside the app, Settings has a "Clear temporary files" button that removes converted files you no longer need.
+- Fluxa has no account. Deleting the app removes everything the app stores, including converted files you have not saved and the counters described in section 2.
+- Inside the app, Settings has a "Clear temporary files" button that removes converted files and imported copies at once.
 - Videos you saved to your photo library, and files you exported or shared, are outside the app. You manage and delete them where you saved or sent them.
 - Your device backup (for example iCloud Backup or a computer backup) may contain a copy of the app's data according to your Apple settings. That copy is controlled by you and Apple, not by us.
 - We hold no personal data about you from your use of the app, so there is nothing on our side to delete. For advertising data held by Google, use Google's controls (https://myadcenter.google.com) or contact Google.

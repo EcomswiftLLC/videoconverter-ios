@@ -172,4 +172,15 @@ struct OutputSpec: Equatable {
     var altersSound: Bool {
         audioBitrateKbps != nil || audioSampleRate != nil || trim != nil
     }
+
+    /// These settings for one file. A trim is used only when it lies inside that file (start at or after 0, end at most
+    /// 0.05 s past the file's length, and longer than 0.1 s); a range made for another file is dropped.
+    func fitted(to probe: MediaProbe) -> OutputSpec {
+        guard let range = trim else { return self }
+        var copy = self
+        if range.lowerBound < 0 || range.upperBound > probe.duration + 0.05 || range.upperBound - range.lowerBound < 0.1 {
+            copy.trim = nil
+        }
+        return copy
+    }
 }

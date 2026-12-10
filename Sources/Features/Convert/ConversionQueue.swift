@@ -64,6 +64,8 @@ final class ConversionQueue: ObservableObject {
 
     private let service: ConversionService
     private var runner: Task<Void, Never>?
+    /// The single file the current trim was made for. A trim never carries over to another file.
+    private var trimOwner: UUID?
 
     init(service: ConversionService = .shared) {
         self.service = service
@@ -89,6 +91,7 @@ final class ConversionQueue: ObservableObject {
             items.append(item)
             probe(item)
         }
+        syncTrimToItems()
     }
 
     /// A file that already lives in the app's own folder (from the Photos picker or a drop).
@@ -96,6 +99,7 @@ final class ConversionQueue: ObservableObject {
         let item = ConversionItem(sourceURL: url, displayName: displayName, scoped: false)
         items.append(item)
         probe(item)
+        syncTrimToItems()
     }
 
     func remove(_ item: ConversionItem) {
@@ -103,6 +107,18 @@ final class ConversionQueue: ObservableObject {
         item.cancelRun?()
         items.removeAll { $0.id == item.id }
         if let url = item.resultURL { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        syncTrimToItems()
+    }
+
+    /// A trim belongs to one file and the trim controls only show for a single file. The trim is kept only while that
+    /// same file is the only one in the list, so it is cleared when another file is added, when the file is removed or
+    /// replaced, and when the list starts over. Other settings stay as they are.
+    private func syncTrimToItems() {
+        let single = items.count == 1 ? items[0].id : nil
+        if single == nil || single != trimOwner {
+            if spec.trim != nil { spec.trim = nil }
+        }
+        trimOwner = single
     }
 
     func removeAll() {
@@ -114,6 +130,7 @@ final class ConversionQueue: ObservableObject {
         items.removeAll()
         isRunning = false
         spec = OutputSpec()
+        trimOwner = nil
     }
 
     private func probe(_ item: ConversionItem) {
@@ -152,7 +169,7 @@ final class ConversionQueue: ObservableObject {
     private func refreshPlan(for item: ConversionItem) {
         guard let probe = item.probe else { return }
         do {
-            item.plan = try service.plan(probe: probe, spec: spec)
+            item.plan = try service.plan(probe: probe, spec: spec.fitted(to: probe))
             item.planError = nil
         } catch let error as ConversionError {
             item.plan = nil
@@ -171,7 +188,7 @@ final class ConversionQueue: ObservableObject {
     func estimatedTotalBytes() -> Int64 {
         convertibleItems.reduce(0) { total, item in
             guard let probe = item.probe else { return total }
-            return total + (BitrateEstimator.estimatedBytes(probe: probe, spec: spec, plan: item.plan) ?? 0)
+            return total + (BitrateEstimator.estimatedBytes(probe: probe, spec: spec.fitted(to: probe), plan: item.plan) ?? 0)
         }
     }
 
@@ -194,8 +211,9 @@ final class ConversionQueue: ObservableObject {
         }
     }
 
-    private func run(_ item: ConversionItem, spec: OutputSpec) async {
+    private func run(_ item: ConversionItem, spec batchSpec: OutputSpec) async {
         guard item.state == .waiting, let probe = item.probe else { return }
+        let spec = batchSpec.fitted(to: probe)
         // Re-plan with the settings captured when the person pressed Convert.
         let plan: ConversionPlan
         do { plan = try service.plan(probe: probe, spec: spec) } catch let error as ConversionError {

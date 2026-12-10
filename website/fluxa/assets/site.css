@@ -186,6 +186,8 @@ p { margin: 0 0 1rem; }
 .page .faq .answer p, .page .faq .answer li { color: var(--muted); }
 .page .faq .answer ol { margin: 0 0 1rem; }
 .page .lic { border-top: 1px solid var(--hairline); padding-top: .2rem; }
+.page .doc .licence-file { margin: 1rem 0 .35rem; color: var(--text); font-weight: 600; }
+.page .doc pre.licence { margin: 0 0 1rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: .75rem; color: var(--text); font: .8rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* format tables */
 .table-scroll { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--hairline); border-radius: 1rem; background: var(--surface); }

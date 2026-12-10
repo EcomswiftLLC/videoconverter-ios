@@ -503,7 +503,7 @@ LIBS = [
     ("libvpx (VP8 and VP9)", "BSD 3-Clause", "https://chromium.googlesource.com/webm/libvpx/"),
     ("libopus (Opus)", "BSD 3-Clause", "https://opus-codec.org/license/"),
     ("libvorbis and libogg (Vorbis, Ogg)", "BSD 3-Clause", "https://xiph.org/licenses/bsd/"),
-    ("LAME (libmp3lame, MP3)", "GNU LGPL 2.1 or later", "https://lame.sourceforge.io/"),
+    ("LAME (libmp3lame, MP3 encoding)", "GNU Library GPL 2 or later", "https://lame.sourceforge.io/"),
     ("libtheora (Theora)", "BSD 3-Clause", "https://www.theora.org/"),
     ("libwebp (WebP)", "BSD 3-Clause", "https://chromium.googlesource.com/webm/libwebp/"),
     ("dav1d (AV1 decoding)", "BSD 2-Clause", "https://code.videolan.org/videolan/dav1d"),
@@ -512,9 +512,70 @@ LIBS = [
 ]
 
 
+# Licence texts of every library in FFmpegLGPL.framework (release v7.1.1-3 of EcomswiftLLC/ffmpeg-ios-lgpl, versions
+# from its scripts/versions.env, configure line from its ffmpeg-config-iphoneos.mak). Each file in
+# docs/legal/third-party/ is copied byte for byte from the upstream source tarball that scripts/build.sh downloads,
+# and is printed on the licences page unchanged, in the section "Copyright notices and licence texts". The two font
+# licences are the files bundled with the fonts in the app.
+THIRD_PARTY_DIR = LEGAL / "third-party"
+THIRD_PARTY = [
+    ("FFmpeg 7.1.1", "ffmpeg-7.1.1.tar.xz from https://ffmpeg.org/releases/", [
+        ("LICENSE.md", "ffmpeg-7.1.1-LICENSE.md"),
+        ("COPYING.LGPLv2.1 (the full text of the GNU Lesser General Public License, version 2.1)", "ffmpeg-7.1.1-COPYING.LGPLv2.1"),
+    ]),
+    ("libvpx 1.14.1", "libvpx v1.14.1 from https://github.com/webmproject/libvpx", [
+        ("LICENSE", "libvpx-1.14.1-LICENSE"),
+        ("PATENTS", "libvpx-1.14.1-PATENTS"),
+    ]),
+    ("libwebp 1.4.0 (with libsharpyuv and libwebpmux)", "libwebp-1.4.0.tar.gz from https://storage.googleapis.com/downloads.webmproject.org/releases/webp/", [
+        ("COPYING", "libwebp-1.4.0-COPYING"),
+        ("PATENTS", "libwebp-1.4.0-PATENTS"),
+    ]),
+    ("Opus 1.5.2 (libopus)", "opus-1.5.2.tar.gz from https://downloads.xiph.org/releases/opus/", [
+        ("COPYING", "opus-1.5.2-COPYING"),
+    ]),
+    ("libvorbis 1.3.7", "libvorbis-1.3.7.tar.gz from https://downloads.xiph.org/releases/vorbis/", [
+        ("COPYING", "libvorbis-1.3.7-COPYING"),
+    ]),
+    ("libtheora 1.1.1", "libtheora-1.1.1.tar.gz from https://downloads.xiph.org/releases/theora/", [
+        ("COPYING", "libtheora-1.1.1-COPYING"),
+        ("LICENSE", "libtheora-1.1.1-LICENSE"),
+    ]),
+    ("libogg 1.3.5", "libogg-1.3.5.tar.gz from https://downloads.xiph.org/releases/ogg/", [
+        ("COPYING", "libogg-1.3.5-COPYING"),
+    ]),
+    ("dav1d 1.5.0", "dav1d-1.5.0.tar.xz from https://downloads.videolan.org/pub/videolan/dav1d/", [
+        ("COPYING", "dav1d-1.5.0-COPYING"),
+    ]),
+    ("LAME 3.100 (libmp3lame, encoder only)", "lame-3.100.tar.gz from https://downloads.sourceforge.net/project/lame/lame/3.100/", [
+        ("Notice at the top of libmp3lame/lame.c", "lame-3.100-libmp3lame-lame.c-header.txt"),
+        ("LICENSE", "lame-3.100-LICENSE"),
+        ("COPYING (the full text of the GNU Library General Public License, version 2)", "lame-3.100-COPYING"),
+    ]),
+    ("Manrope (typeface, in the app and on this website)", "the font's licence file, Sources/Resources/Fonts/OFL-Manrope.txt", [
+        ("OFL-Manrope.txt", ROOT / "Sources" / "Resources" / "Fonts" / "OFL-Manrope.txt"),
+    ]),
+    ("Instrument Serif (typeface, in the app and on this website)", "the font's licence file, Sources/Resources/Fonts/OFL-InstrumentSerif.txt", [
+        ("OFL-InstrumentSerif.txt", ROOT / "Sources" / "Resources" / "Fonts" / "OFL-InstrumentSerif.txt"),
+    ]),
+]
+
+
+def third_party_html():
+    out = []
+    for name, source, files in THIRD_PARTY:
+        out.append(f"<h3>{html.escape(name)}</h3>")
+        out.append(f'<p class="small">Source: {inline(source)}</p>')
+        for label, fname in files:
+            text = (THIRD_PARTY_DIR / fname).read_text(encoding="utf-8")  # an absolute Path stays absolute
+            out.append(f'<p class="small licence-file">{html.escape(label)}</p>')
+            out.append(f'<pre class="licence">{html.escape(text.rstrip(), quote=False)}</pre>')
+    return "\n".join(out)
+
+
 def build_licenses():
     title = f"Open-source licences | {SITE_NAME}"
-    desc = "Fluxa uses the FFmpeg libraries under the GNU LGPL 2.1 or later, linked dynamically and replaceable, plus libvpx, libopus, libvorbis, LAME, libtheora, libwebp and dav1d. Source offer and notices."
+    desc = "Fluxa uses the FFmpeg libraries under the GNU LGPL 2.1 or later, linked dynamically and replaceable, plus libvpx, libopus, libvorbis, libogg, libtheora, LAME, libwebp and dav1d. Source offer, notices and full licence texts."
     rows = "\n".join(f'<tr><th scope="row">{html.escape(n)}</th><td data-label="Licence">{html.escape(l)}</td><td data-label="Project"><a href="{u}" rel="noopener">{html.escape(u.split("//")[1].split("/")[0])}</a></td></tr>'
                      for n, l, u in LIBS)
     body = head(title, desc, "licenses/", root="../") + header("../", "") + f"""
@@ -530,7 +591,8 @@ def build_licenses():
           <li>The FFmpeg libraries are included as a separate, dynamically linked framework (FFmpegLGPL.framework) inside the app. You may replace it with a modified version of the same libraries.</li>
           <li>No changes were made to the FFmpeg source code. The exact versions and the build script are published in the public repository <a href="https://github.com/EcomswiftLLC/ffmpeg-ios-lgpl" rel="noopener">github.com/EcomswiftLLC/ffmpeg-ios-lgpl</a> (see scripts/build.sh and scripts/versions.env), and the FFmpeg source releases are at <a href="https://ffmpeg.org/releases/" rel="noopener">ffmpeg.org/releases</a>.</li>
           <li>Nothing in Fluxa's terms of use limits your rights under the LGPL, including modifying the libraries and reverse engineering the app to debug such modifications.</li>
-          <li>The full licence text is at <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html" rel="noopener">gnu.org/licenses/old-licenses/lgpl-2.1.html</a>.</li>
+          <li>The full licence text is reproduced below, under Copyright notices and licence texts.</li>
+          <li>The framework is release v7.1.1-3 of that repository, FFmpeg 7.1.1 configured with --disable-gpl --disable-nonfree --disable-version3 --enable-zlib --enable-videotoolbox --enable-audiotoolbox --enable-libvpx --enable-libopus --enable-libvorbis --enable-libtheora --enable-libmp3lame --enable-libwebp --enable-libdav1d. zlib is the copy that is part of iOS, not a bundled one.</li>
         </ul>
         <h2>Written offer for the source code</h2>
         <p>For at least three years from the date you received a version of Fluxa, Ecom Swift LLC will give anyone who asks a complete copy of the corresponding source code of the LGPL libraries in that version, including the build scripts, for no more than the cost of providing it (usually nothing, as a download link). Write to {EMAIL_TEXT} and tell us your Fluxa version, which you can see in Settings.</p>
@@ -544,13 +606,16 @@ def build_licenses():
             </tbody>
           </table>
         </div>
-        <p>BSD licensed components are copyright their respective authors and are used under their licences, which allow redistribution in binary form with this notice. The full notices are also in the app, in Settings under Open-source licences.</p>
+        <p>Versions in the framework: FFmpeg 7.1.1, libvpx 1.14.1, libopus 1.5.2, libvorbis 1.3.7, libogg 1.3.5, libtheora 1.1.1, LAME 3.100 (encoder only), libwebp 1.4.0 (with libsharpyuv and libwebpmux) and dav1d 1.5.0. Their copyright notices and full licence texts are reproduced at the end of this page; the app lists the components in Settings under Open-source licences and links here.</p>
         <h2>Codecs and patents</h2>
         <p>When Apple's frameworks can do the whole conversion, Fluxa uses AVFoundation, which is part of iOS: H.264 and HEVC video are encoded by the device's hardware encoder, and AAC, Apple Lossless and PCM sound by Apple's audio encoders. Every other conversion runs through FFmpeg. There, H.264 and HEVC still use Apple's hardware encoder (VideoToolbox, through FFmpeg's h264_videotoolbox and hevc_videotoolbox), while ProRes, AAC, MPEG-4, VP8, VP9, Theora, FLAC and the other formats are encoded by FFmpeg's own encoders or by the libraries listed above (for example LAME for MP3, libopus for Opus, libvorbis for Vorbis). Some codecs may be covered by patents in some countries.</p>
         <h2>Sample clips</h2>
         <p>The three sample clips in the app (Colour sweep, Fractal zoom and Soft rings) were made by Ecom Swift LLC with FFmpeg's built-in generators. They contain no third-party footage, music or artwork.</p>
         <h2>Trademarks</h2>
         <p>FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project. Fluxa and Ecom Swift LLC are not affiliated with or endorsed by the FFmpeg project.</p>
+        <h2>Copyright notices and licence texts</h2>
+        <p>Below, unchanged, are the licence files of each library in the FFmpeg framework, copied from the upstream source release it is built from, and the licence files of the two typefaces. The BSD licences require these notices and disclaimers to be reproduced; the LGPL texts are the licences under which FFmpeg and LAME are used.</p>
+{third_party_html()}
         <p class="small">Last updated: December 9, 2026.</p>
       </article>
     </div>
@@ -574,8 +639,8 @@ def build_support():
          "<p>Fluxa shows the reason. The most common ones:</p><ul><li><strong>Protected file:</strong> films and shows bought or rented from a store, or downloaded from a streaming service, use DRM. These cannot be converted.</li><li><strong>Encrypted file:</strong> password-protected files cannot be read.</li><li><strong>Damaged or incomplete file:</strong> try copying it to your device again.</li><li><strong>Rare codec:</strong> some very old or unusual codecs are not supported. Tell us the format and we will look at it.</li></ul>"),
         ("Why is my converted file larger or smaller than the original?",
          "<p>File size depends on the codec, the resolution and the quality you choose. Lossless formats such as WAV, FLAC and ProRes are large. Re-wrapping (for example MKV with H.264 to MP4) keeps almost the same size. Choose a lower resolution or quality in Advanced for a smaller file.</p>"),
-        ("Why does HEVC not appear on my device?",
-         "<p>Saving as HEVC uses the hardware encoder in your device, which some older iPhone and iPad models do not have. Choose H.264, which plays on almost everything.</p>"),
+        ("HEVC does not work on my device",
+         "<p>Saving as HEVC uses the hardware encoder in your device, which some older iPad models do not have. Fluxa offers HEVC on every device, so if an HEVC conversion fails on yours, choose H.264 instead, which plays on almost everything.</p>"),
         ("Where do ads appear?",
          "<p>Fluxa is free, and banner ads pay for it. The only ad is one banner at the end of the Home screen. Converting, saving and sharing never show an ad.</p>"),
         ("My conversion is slow or stops",
